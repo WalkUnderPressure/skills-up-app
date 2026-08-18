@@ -1,4 +1,6 @@
 import { ReactNode } from 'react';
+
+import { MAIN_LAYOUT_CONTENT_ID } from '../constants';
 import classNames from '~/shared/lib/classNames';
 import cls from './MainLayout.module.scss';
 
@@ -16,7 +18,9 @@ const MainLayout = (props: MainLayoutProps) => {
     <div className={classNames(cls.layout)}>
       <div className={classNames(cls.sidebar)}>{sidebar}</div>
 
-      <div className={classNames(cls.content)}>{content}</div>
+      <div id={MAIN_LAYOUT_CONTENT_ID} className={classNames(cls.content)}>
+        {content}
+      </div>
 
       <div className={classNames(cls.rightbar)}>
         <div className={classNames(cls.header)}>{header}</div>

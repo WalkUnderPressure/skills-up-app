@@ -76,7 +76,7 @@ export const routerConfig: Record<AppRoutes, AppRouteProps> = {
     element: <ForbiddenPage />,
   },
 
-  // when no route is suitable
+  // when no one route is suitable
   [AppRoutes.NOT_FOUND]: {
     path: getRouteNotFound(),
     element: <NotFoundPage />,

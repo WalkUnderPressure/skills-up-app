@@ -1,13 +1,22 @@
-import { MutableRefObject, ReactNode, UIEvent, useEffect, useRef } from 'react';
+import {
+  DetailedHTMLProps,
+  HTMLAttributes,
+  MutableRefObject,
+  ReactNode,
+  UIEvent,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { useScrollKeeperActions } from '~/features/ScrollKeeper';
 import { useInfiniteScroll } from '~/shared/lib/hooks/useInfiniteScroll';
 import { useGetScrollByPath } from '~/features/ScrollKeeper';
 import useThrottle from '~/shared/lib/hooks/useThrottle';
+import { useToggleFeatures } from '~/entities/User';
 import classNames from '~/shared/lib/classNames';
 import cls from './Page.module.scss';
-import { useToggleFeatures } from '~/entities/User';
 
 const SCROLL_SAVE_THROTTLE_DELAY = 300;
 
@@ -30,8 +39,10 @@ export const Page = (props: PageProps) => {
   const scrollPosition = useGetScrollByPath(pathname);
 
   useEffect(() => {
-    wrapperRef.current.scrollTop = scrollPosition;
-  }, [scrollPosition]);
+    if (onScrollEnd) {
+      wrapperRef.current.scrollTop = scrollPosition;
+    }
+  }, [onScrollEnd, scrollPosition]);
 
   const onScroll = useThrottle((event: UIEvent<HTMLDivElement>) => {
     setScrollPosition({
@@ -52,10 +63,20 @@ export const Page = (props: PageProps) => {
     off: () => cls['page-wrapper'],
   });
 
+  const scrollProps = useMemo(() => {
+    if (!onScrollEnd) {
+      return {};
+    }
+
+    return {
+      onScroll,
+    } satisfies DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>;
+  }, [onScrollEnd, onScroll]);
+
   return (
     <section
       ref={wrapperRef}
-      onScroll={onScroll}
+      {...scrollProps}
       className={classNames(pageCls, {}, [className, 'page-wrapper'])}
       data-testid={dataTestId}
     >

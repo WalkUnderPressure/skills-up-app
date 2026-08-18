@@ -1,0 +1,20 @@
+.scroll-icon {
+    --size: 46px;
+
+    width: var(--size);
+    height: var(--size);
+    min-width: var(--size);
+    background-color: var(--redesigned-bg);
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--redesigned-icon);
+    cursor: pointer;
+    transition: all;
+    transition-duration: 300ms;
+
+    &:hover {
+        transform: scale(1.1);
+    }
+}

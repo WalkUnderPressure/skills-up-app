@@ -27,5 +27,18 @@ export const getRoutePostEdit = (id: string) => `/posts/${id}/edit`;
 export const getRouteAdminPanel = () => '/admin-panel';
 // when page is forbidden
 export const getRouteForbidden = () => '/forbidden';
-// when no route is suitable
+// when no one route is suitable
 export const getRouteNotFound = () => '*';
+
+export const AppRouteByPathPattern: Record<string, AppRoutes> = {
+  [getRouteHome()]: AppRoutes.HOME,
+  [getRouteAbout()]: AppRoutes.ABOUT,
+  [getRouteProfile(':id')]: AppRoutes.PROFILE,
+  [getRouteSettings()]: AppRoutes.SETTINGS,
+  [getRouteBlog()]: AppRoutes.BLOG,
+  [getRoutePost(':id')]: AppRoutes.POST,
+  [getRoutePostCreate()]: AppRoutes.POST_CREATE,
+  [getRoutePostEdit(':id')]: AppRoutes.POST_EDIT,
+  [getRouteAdminPanel()]: AppRoutes.ADMIN_PANEL,
+  [getRouteForbidden()]: AppRoutes.FORBIDDEN,
+};

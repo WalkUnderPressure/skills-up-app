@@ -30,6 +30,8 @@
 
 .rightbar {
     grid-area: rightbar;
+    display: flex;
+    flex-direction: column;
 }
 
 .header {
@@ -42,4 +44,5 @@
 .toolbar {
     display: flex;
     flex-direction: column;
+    flex: 1;
 }

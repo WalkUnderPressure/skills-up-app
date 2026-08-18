@@ -4,6 +4,7 @@ import { Virtuoso, VirtuosoGrid, VirtuosoGridHandle } from 'react-virtuoso';
 import classNames from '~/shared/lib/classNames';
 
 import { Post, PostViewKey, PostViewMap } from '../../../../model/types/Post';
+import { SCROLL_TO_TOP_CLASS } from '~/features/ScrollToTop/constants';
 import PostListItem from '../../PostListItem/PostListItem';
 import PostsSkeletons from '../PostsSkeletons';
 import cls from '../PostsList.module.scss';
@@ -90,6 +91,7 @@ export const VirtPostsList = memo((props: VPostsListProps) => {
           components={{
             Footer,
           }}
+          className={SCROLL_TO_TOP_CLASS}
         />
       ) : (
         <VirtuosoGrid
@@ -105,6 +107,7 @@ export const VirtPostsList = memo((props: VPostsListProps) => {
           data={posts}
           itemContent={VirtListPost}
           listClassName={cls['posts-list']}
+          className={SCROLL_TO_TOP_CLASS}
         />
       )}
     </div>

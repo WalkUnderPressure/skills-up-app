@@ -9,6 +9,7 @@ import { VStack } from '~/shared/ui/redesigned/Stack';
 import { PostDetails } from '~/entities/Post';
 import { PostCommentaries } from '~/features/PostCommentaries';
 import { PostRecommendationsList } from '~/features/PostRecommendationsList';
+import { SCROLL_TO_TOP_CLASS } from '~/features/ScrollToTop/constants';
 
 const PostPageRedesigned = (props: PostPageCommonProps) => {
   const { postId, className } = props;
@@ -20,7 +21,7 @@ const PostPageRedesigned = (props: PostPageCommonProps) => {
   });
 
   return (
-    <Page className={classNames(cls['post-page-redesigned'], {}, [className])}>
+    <Page className={classNames(cls['post-page-redesigned'], {}, [className, SCROLL_TO_TOP_CLASS])}>
       <PostPageHeader />
 
       <VStack gap="48" fullW>
