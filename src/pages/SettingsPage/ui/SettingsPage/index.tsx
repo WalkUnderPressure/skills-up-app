@@ -1,11 +1,14 @@
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useFeatureFlags, useUpdateUserFeatures } from '~/entities/User';
+import { useFeatureFlags, useUpdateUserData } from '~/entities/User';
 import { Toggle } from '~/shared/ui/redesigned/Toggle';
 import { Card } from '~/shared/ui/redesigned/Card';
 import { Text } from '~/shared/ui/redesigned/Text';
 import classNames from '~/shared/lib/classNames';
+import { HStack, VStack } from '~/shared/ui/redesigned/Stack';
+import { LangSwitcher } from '~/widgets/LangSwitcher';
+import { ThemeSwitcher } from '~/widgets/ThemeSwitcher';
 
 type SettingsPageProps = PropsWithClassName;
 
@@ -17,21 +20,23 @@ const SettingsPage = memo((props: SettingsPageProps) => {
   const featureFlags = useFeatureFlags();
   const isRedesignEnabled = featureFlags.redesign;
 
-  const updateUserFeatures = useUpdateUserFeatures();
+  const updateUserData = useUpdateUserData();
   const [isSettingsUpdate, setIsSettingsUpdate] = useState(false);
 
   const onRedesignEnabledChange = (newRedesignEnabled: boolean) => {
     setIsSettingsUpdate(true);
 
-    updateUserFeatures({
-      redesign: newRedesignEnabled,
+    updateUserData({
+      features: {
+        redesign: newRedesignEnabled,
+      },
     }).finally(() => {
       setIsSettingsUpdate(false);
     });
   };
 
   return (
-    <div className={classNames('', {}, [className])}>
+    <VStack className={classNames('', {}, [className])} gap="24">
       <Card fullW>
         <Text title={t('menu.settings', { defaultValue: 'Settings' })} />
 
@@ -42,7 +47,25 @@ const SettingsPage = memo((props: SettingsPageProps) => {
           disabled={isSettingsUpdate}
         />
       </Card>
-    </div>
+
+      <Card fullW>
+        <Text title={t('menu.preferences', { defaultValue: 'Preferences' })} />
+
+        <HStack gap="8">
+          <Text
+            text={t('select-language', { defaultValue: 'Select language', ns: 'pages.settings' })}
+          />
+
+          <LangSwitcher short={true} />
+        </HStack>
+
+        <HStack gap="8">
+          <Text text={t('select-theme', { defaultValue: 'Select theme', ns: 'pages.settings' })} />
+
+          <ThemeSwitcher />
+        </HStack>
+      </Card>
+    </VStack>
   );
 });
 

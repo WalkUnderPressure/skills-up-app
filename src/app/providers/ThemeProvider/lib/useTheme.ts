@@ -11,7 +11,7 @@ function useTheme() {
 
   const { theme, setTheme } = themeContext;
 
-  const switchTheme = () => {
+  const switchTheme = (onUpdate: (nextTheme: ThemesMapKey) => void) => {
     if (setTheme) {
       let nextTheme: ThemesMapKey = ThemesMap.Light;
 
@@ -27,6 +27,7 @@ function useTheme() {
           break;
       }
 
+      onUpdate(nextTheme);
       setTheme(nextTheme);
     }
   };

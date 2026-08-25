@@ -2,7 +2,7 @@ import { PropsWithChildren, useEffect } from 'react';
 import { Reducer } from '@reduxjs/toolkit';
 
 import { StoreStateSchema, StoreStateSchemaKeys } from '~/app/providers/StoreProvider/schemas';
-import { useAppDispatch, useAppStore } from '~/app/providers/StoreProvider';
+import { useAppDispatch, useAppStore } from '~/app/providers/StoreProvider/api';
 
 export type ReducersMap = {
   [name in StoreStateSchemaKeys]?: Reducer<NonNullable<StoreStateSchema[name]>>;

@@ -1,4 +1,4 @@
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { commentaryApiRoutes } from '../../../api/commentaryApiRoutes';
 import { Commentary } from '~/entities/Commentary';
 import { getUserAuthData } from '~/entities/User';

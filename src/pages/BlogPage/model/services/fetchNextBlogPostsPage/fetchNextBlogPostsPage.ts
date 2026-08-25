@@ -1,4 +1,4 @@
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import {
   getBlogPostsHasMore,
   getBlogPostsIsLoading,

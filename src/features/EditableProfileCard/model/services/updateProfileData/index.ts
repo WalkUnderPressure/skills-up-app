@@ -1,4 +1,4 @@
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { Profile, ProfileErrorCode, ProfileValidationErrors } from '~/entities/Profile';
 import { isValidForm, validateProfileData } from '../../services/validateProfileData';
 import { getProfileFormData } from '../../selectors/getProfileFormData';

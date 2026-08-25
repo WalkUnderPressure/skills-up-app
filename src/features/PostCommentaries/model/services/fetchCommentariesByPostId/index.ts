@@ -1,5 +1,5 @@
 import { commentaryApiRoutes } from '../../../api/commentaryApiRoutes';
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { Commentary } from '~/entities/Commentary';
 
 export const [fetchCommentariesByPostId, useFetchCommentariesByPostId] = buildAppAsyncThunk<

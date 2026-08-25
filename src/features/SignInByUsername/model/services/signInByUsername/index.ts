@@ -1,6 +1,6 @@
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { SignInErrorCode } from '../../types/SignInSchema';
-import { User, userActions } from '~/entities/User';
+import { User } from '~/entities/User';
 import { authApiRoutes } from '~/features/SignInByUsername/api/authApiRoutes';
 
 export type SignInByUsernameData = {
@@ -14,7 +14,6 @@ export const [signInByUsername, useSignInByUsername] = buildAppAsyncThunk<
   SignInErrorCode
 >('sign-in/signInByUsername', async (signInData, thunkAPI) => {
   const {
-    dispatch,
     rejectWithValue,
     extra: { api },
   } = thunkAPI;
@@ -26,8 +25,6 @@ export const [signInByUsername, useSignInByUsername] = buildAppAsyncThunk<
     if (!authorizedUser) {
       throw new Error();
     }
-
-    dispatch(userActions.setAuthData(authorizedUser));
 
     return authorizedUser;
   } catch (error) {

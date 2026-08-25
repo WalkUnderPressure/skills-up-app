@@ -14,11 +14,11 @@ if (container) {
   root.render(
     <RoutingProvider>
       <ErrorBoundary>
-        <ThemeProvider>
-          <StoreProvider>
+        <StoreProvider>
+          <ThemeProvider>
             <App />
-          </StoreProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </StoreProvider>
       </ErrorBoundary>
     </RoutingProvider>,
   );

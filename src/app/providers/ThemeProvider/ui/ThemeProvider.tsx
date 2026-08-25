@@ -1,13 +1,14 @@
-import { PropsWithChildren, useCallback, useMemo, useState } from 'react';
+import { PropsWithChildren, useCallback, useEffect, useMemo, useState } from 'react';
 
-import getSafeLocalStorageValue from '~/shared/lib/helpers/getSafeValueFromLS';
-import { LS_THEME_KEY } from '~/shared/constants/localStorage';
 import { ThemesMap, ThemeContext, ThemesMapKey } from '../lib/ThemeContext';
+import { useUserSettings } from '~/entities/User';
 
 export const DEFAULT_ALT_THEME = ThemesMap.Dark;
 export const DEFAULT_THEME = ThemesMap.Light;
 
-const defaultTheme = getSafeLocalStorageValue<ThemesMapKey>(LS_THEME_KEY, ThemesMap, DEFAULT_THEME);
+const updateThemeInExternalStorages = (nextTheme: ThemesMapKey) => {
+  document.documentElement.dataset.theme = nextTheme;
+};
 
 type ThemeProviderProps = {
   initTheme?: ThemesMapKey;
@@ -16,13 +17,12 @@ type ThemeProviderProps = {
 const ThemeProvider = (props: ThemeProviderProps) => {
   const { children, initTheme } = props;
 
-  const updateThemeInExternalStorages = (nextTheme: ThemesMapKey) => {
-    localStorage.setItem(LS_THEME_KEY, nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-  };
+  const [isThemeInited, setThemeInited] = useState(false);
+
+  const initUserTheme = useUserSettings().theme;
 
   const [theme, setTheme] = useState<ThemesMapKey>(() => {
-    const themeInitValue = initTheme || defaultTheme;
+    const themeInitValue = initTheme || initUserTheme || DEFAULT_THEME;
 
     updateThemeInExternalStorages(themeInitValue);
 
@@ -30,11 +30,17 @@ const ThemeProvider = (props: ThemeProviderProps) => {
   });
 
   const updateTheme = useCallback((nextTheme: ThemesMapKey) => {
-    setTheme(() => {
-      updateThemeInExternalStorages(nextTheme);
-      return nextTheme;
-    });
+    updateThemeInExternalStorages(nextTheme);
+
+    setTheme(nextTheme);
   }, []);
+
+  useEffect(() => {
+    if (initUserTheme && !isThemeInited) {
+      updateTheme(initUserTheme);
+      setThemeInited(true);
+    }
+  }, [updateTheme, initUserTheme, isThemeInited]);
 
   const defaultProviderProps = useMemo(
     () => ({ theme, setTheme: updateTheme }),

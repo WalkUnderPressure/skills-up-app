@@ -1,7 +1,7 @@
 import { AxiosResponse } from 'axios';
 
 import { TestAsyncThunk } from '~/shared/config/tests/TestAsyncThunk';
-import { User, userActions } from '~/entities/User';
+import { User } from '~/entities/User';
 import { SignInErrorCode } from '../../types/SignInSchema';
 import { signInByUsername, SignInByUsernameData } from '.';
 
@@ -20,9 +20,9 @@ describe('signInByUsername', () => {
     const result = await thunk.callThunk(signInData);
 
     expect(thunk.api.post).toHaveBeenCalled();
+
     expect(result.meta.requestStatus).toBe('fulfilled');
-    expect(thunk.dispatch).toHaveBeenCalledWith(userActions.setAuthData(userData));
-    expect(thunk.dispatch).toHaveBeenCalledTimes(3);
+    expect(thunk.dispatch).toHaveBeenCalledTimes(2);
     expect(result.payload).toEqual(userData);
   });
 

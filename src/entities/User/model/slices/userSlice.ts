@@ -4,6 +4,12 @@ import safeJsonParse from '~/shared/lib/helpers/safeJsonParse';
 import { LS_AUTH_USER } from '~/shared/constants/localStorage';
 import { UserStateSchema, User } from '../types/UserStateSchema';
 import { buildAppSlice } from '~/shared/lib/store';
+import { updateUserData } from '../services/updateUserData';
+import { signInByUsername } from '~/features/SignInByUsername/model/services/signInByUsername';
+
+const setUserData = (state: UserStateSchema, action: PayloadAction<User>) => {
+  userSlice.caseReducers.setAuthData(state, action);
+};
 
 const initialState: UserStateSchema = {
   authData: null,
@@ -33,6 +39,11 @@ export const userSlice = buildAppSlice({
 
       state.isInitialized = true;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(signInByUsername.fulfilled, setUserData);
+
+    builder.addCase(updateUserData.fulfilled, setUserData);
   },
 });
 

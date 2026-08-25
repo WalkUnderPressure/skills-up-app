@@ -1,10 +1,11 @@
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Select, SelectTheme, SelectOption } from '~/shared/ui/deprecated/Select';
 import classNames from '~/shared/lib/classNames';
 import cls from './LangSwitcher.module.scss';
 import { LANGS } from '../constants/langs';
+import { useUpdateUserData } from '~/entities/User';
 
 type LangSwitcherDeprecatedProps = {
   short?: boolean;
@@ -23,11 +24,24 @@ const LangSwitcherDeprecated = memo((props: LangSwitcherDeprecatedProps) => {
 
   const { i18n, t } = useTranslation();
 
+  const [isLoading, setIsLoading] = useState(false);
+  const updateUserData = useUpdateUserData();
+
   const changeLang = useCallback(
     async (nextLang: string) => {
+      setIsLoading(true);
+
       await i18n.changeLanguage(nextLang);
+
+      updateUserData({
+        settings: {
+          lang: nextLang,
+        },
+      }).finally(() => {
+        setIsLoading(false);
+      });
     },
-    [i18n],
+    [i18n, updateUserData],
   );
 
   const options = useMemo<Array<SelectOption>>(() => {
@@ -55,6 +69,7 @@ const LangSwitcherDeprecated = memo((props: LangSwitcherDeprecatedProps) => {
       name="lang"
       onChange={changeLang}
       value={i18n.language}
+      disabled={isLoading}
     />
   );
 });

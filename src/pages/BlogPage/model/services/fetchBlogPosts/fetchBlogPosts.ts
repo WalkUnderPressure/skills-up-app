@@ -7,7 +7,7 @@ import {
   getBlogPostsSortOrder,
 } from '../../selectors/blogPageSelectors';
 import BlogSearchParamsMap from '../../mappers/BlogSearchParamsMap';
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { addQueryParams } from '~/shared/lib/url/addQueryParams';
 import { Post, PostTagsMap } from '~/entities/Post';
 import { postsApiRoutes } from '~/entities/Post';

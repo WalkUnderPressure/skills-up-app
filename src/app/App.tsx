@@ -1,16 +1,19 @@
 import { useEffect } from 'react';
 
-import { useUserActions, useUserIsInitialized } from '~/entities/User';
-import './styles/index.scss';
-
+// Load before another code
 import '~/shared/config/i18n';
+
+import { useUserActions, useUserIsInitialized, ToggleFeatures } from '~/entities/User';
+import useUserLangOnInit from '~/shared/lib/i18n/useUserLangOnInit';
 import AppDeprecated from './components/AppDeprecated';
 import AppRedesigned from './components/AppRedesigned';
-import { ToggleFeatures } from '~/entities/User';
+import './styles/index.scss';
 
 const App = () => {
   const { initAuthData } = useUserActions();
   const isUserInitialized = useUserIsInitialized();
+
+  useUserLangOnInit();
 
   useEffect(() => {
     initAuthData();

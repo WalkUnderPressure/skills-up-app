@@ -1,4 +1,4 @@
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { getBlogPostsPageInitialized } from '../../selectors/blogPageSelectors';
 import { fetchBlogPosts } from '../../services/fetchBlogPosts/fetchBlogPosts';
 import { blogPageActions } from '../../slices/blogPageSlice';

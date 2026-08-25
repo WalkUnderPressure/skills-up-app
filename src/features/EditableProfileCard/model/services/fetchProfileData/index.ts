@@ -1,4 +1,4 @@
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { Profile, ProfileErrorCode } from '~/entities/Profile';
 import { profilesApiRoutes } from '~/entities/Profile/api/profilesApiRoutes';
 

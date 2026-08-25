@@ -1,4 +1,4 @@
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { Post, postsApiRoutes } from '~/entities/Post';
 
 const RECOMMENDATIONS_COUNT = 4;

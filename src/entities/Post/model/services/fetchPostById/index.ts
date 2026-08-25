@@ -1,5 +1,5 @@
 import { postsApiRoutes } from '~/entities/Post/api/postsApiRoutes';
-import { buildAppAsyncThunk } from '~/app/providers/StoreProvider';
+import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { Post } from '../../types/Post';
 
 export const [fetchPostById, useFetchPostById] = buildAppAsyncThunk<

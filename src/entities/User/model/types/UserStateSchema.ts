@@ -1,4 +1,5 @@
 import { FeatureFlags } from './FeatureFlagsSchema';
+import { UserSettings } from './UserSettingsSchema';
 import IInitialized from '~/shared/types/IInitialized';
 
 // TODO: Need add system like here: https://github.com/WebDevSimplified/permission-system/tree/main
@@ -10,6 +11,7 @@ type User = {
   roles?: Array<UserRoles>;
   avatar?: string;
   features?: FeatureFlags;
+  settings?: UserSettings;
 };
 
 type UserStateSchema = {

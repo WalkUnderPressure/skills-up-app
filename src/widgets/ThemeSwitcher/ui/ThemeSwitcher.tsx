@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 
 import { useTheme } from '~/app/providers/ThemeProvider';
 import { Button, ButtonTheme } from '~/shared/ui/deprecated/Button';
@@ -6,7 +6,8 @@ import classNames from '~/shared/lib/classNames';
 
 import ThemeSwitch from '~/shared/assets/icons/theme-switch.svg';
 import ThemeIcon from '~/shared/assets/icons/theme.svg';
-import { useToggleFeatures } from '~/entities/User';
+import { ToggleFeatures } from '~/entities/User';
+import { useUpdateUserData } from '~/entities/User/model/services/updateUserData';
 
 type ThemeSwitcherProps = PropsWithClassName;
 
@@ -15,19 +16,35 @@ const ThemeSwitcher = memo((props: ThemeSwitcherProps) => {
 
   const { switchTheme } = useTheme();
 
-  const ThemeIconEl = useToggleFeatures({
-    feature: 'redesign',
-    on: () => <ThemeIcon width={32} height={32} fill="var(--redesigned-icon)" />,
-    off: () => <ThemeSwitch width={32} height={32} fill="var(--theme-switch-bg)" />,
-  });
+  const [isLoading, setIsLoading] = useState(false);
+  const updateUserData = useUpdateUserData();
+
+  const onThemeSwitch = () => {
+    switchTheme((nextTheme) => {
+      setIsLoading(true);
+
+      updateUserData({
+        settings: {
+          theme: nextTheme,
+        },
+      }).finally(() => {
+        setIsLoading(false);
+      });
+    });
+  };
 
   return (
     <Button
       theme={ButtonTheme.CLEAR}
       className={classNames('', {}, [className])}
-      onClick={switchTheme}
+      onClick={onThemeSwitch}
+      disabled={isLoading}
     >
-      {ThemeIconEl}
+      <ToggleFeatures
+        feature="redesign"
+        on={<ThemeIcon width={32} height={32} fill="var(--redesigned-icon)" />}
+        off={<ThemeSwitch width={32} height={32} fill="var(--theme-switch-bg)" />}
+      />
     </Button>
   );
 });
