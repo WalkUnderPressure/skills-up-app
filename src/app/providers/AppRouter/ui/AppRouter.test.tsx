@@ -53,7 +53,7 @@ describe('app/providers/AppRouter', () => {
       },
       store: {
         initialState: {
-          user: { isInitialized: true, currentUser: { id: USER_ID } },
+          user: { isInitialized: true, authData: { id: USER_ID } },
         },
       },
     });
@@ -69,7 +69,7 @@ describe('app/providers/AppRouter', () => {
       },
       store: {
         initialState: {
-          user: { isInitialized: true, currentUser: { id: '1' } },
+          user: { isInitialized: true, authData: { id: '1' } },
         },
       },
     });
@@ -87,7 +87,7 @@ describe('app/providers/AppRouter', () => {
         initialState: {
           user: {
             isInitialized: true,
-            currentUser: { id: '1', roles: ['ADMIN'] },
+            authData: { id: '1', roles: ['ADMIN'] },
             token: 'test-token',
           },
         },

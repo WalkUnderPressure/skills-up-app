@@ -8,7 +8,7 @@ describe('getUserAuthData', () => {
 
     const state: DeepPartial<StoreStateSchema> = {
       user: {
-        currentUser: expectedResult,
+        authData: expectedResult,
       },
     };
 

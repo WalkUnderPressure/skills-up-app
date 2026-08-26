@@ -3,25 +3,32 @@ import { AxiosResponse } from 'axios';
 import { TestAsyncThunk } from '~/shared/config/tests/TestAsyncThunk';
 import { User, UserWithAuthData } from '~/entities/User';
 import { SignInErrorCode } from '../../types/SignInSchema';
-import { signInByUsername, SignInByUsernameData } from '.';
+import { signInByUsername, SignInByUsernameData, SignInResponseData } from '.';
 
 describe('signInByUsername', () => {
   test('successful sign-in', async () => {
-    const TEST_TOKEN: string = 'test_token';
+    const testToken: string = 'test_token';
+    const testUser: User = {
+      id: '1',
+      username: 'admin',
+    };
 
     const userData: UserWithAuthData = {
-      token: TEST_TOKEN,
-      currentUser: {
-        id: '1',
-        username: 'admin',
-      },
+      token: testToken,
+      authData: testUser,
     };
+
+    const signInResponseData: SignInResponseData = {
+      token: testToken,
+      user: testUser,
+    };
+
     const signInData: SignInByUsernameData = { username: 'admin', password: 'admin' };
     const thunk = new TestAsyncThunk(signInByUsername);
 
     thunk.api.post.mockReturnValue(
-      Promise.resolve<Partial<AxiosResponse<UserWithAuthData>>>({
-        data: userData,
+      Promise.resolve<Partial<AxiosResponse<SignInResponseData>>>({
+        data: signInResponseData,
       }),
     );
 

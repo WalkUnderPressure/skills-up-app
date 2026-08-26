@@ -13,7 +13,7 @@ describe('getUserFeatures', () => {
 
     const state: DeepPartial<StoreStateSchema> = {
       user: {
-        currentUser: {
+        authData: {
           id: '5615',
           username: 'user',
           features,
@@ -47,7 +47,7 @@ describe('getUserFeatures', () => {
   test('get default features when features is missing', () => {
     const state: DeepPartial<StoreStateSchema> = {
       user: {
-        currentUser: {
+        authData: {
           id: '5615',
           username: 'user',
         },

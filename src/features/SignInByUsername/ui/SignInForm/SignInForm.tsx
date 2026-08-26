@@ -64,7 +64,7 @@ const SignInForm = memo((props: SignInFormProps) => {
       const isSuccess = result.meta.requestStatus === 'fulfilled';
 
       if (isSuccess) {
-        const authorizedUser = result.payload.currentUser ?? null;
+        const authorizedUser = result.payload.authData ?? null;
 
         if (!authorizedUser) {
           console.error('Authorized user is null');

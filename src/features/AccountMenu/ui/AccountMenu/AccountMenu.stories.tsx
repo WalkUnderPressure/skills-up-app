@@ -10,7 +10,7 @@ const meta = {
   component: AccountMenu,
   args: {},
   decorators: [
-    StoreDecorator({ user: { currentUser: { id: '1', username: 'Admin', roles: ['ADMIN'] } } }),
+    StoreDecorator({ user: { authData: { id: '1', username: 'Admin', roles: ['ADMIN'] } } }),
   ],
   render: (props: AccountMenuProps) => {
     return (

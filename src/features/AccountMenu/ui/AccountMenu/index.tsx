@@ -1,20 +1,20 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { ToggleFeatures } from '~/entities/User';
+import { ToggleFeatures, useUserProfile } from '~/entities/User';
 
-import { useIsUserAdmin, useUserAuthData, useUserId, useUserActions } from '~/entities/User';
 import {
   getRouteAdminPanel,
   getRouteHome,
   getRoutePostCreate,
   getRouteProfile,
 } from '~/shared/constants/appRoutes';
+import { useIsUserAdmin, useUserAuthData, useUserId, useUserActions } from '~/entities/User';
 import { Avatar as AvatarDeprecated, AvatarSize } from '~/shared/ui/deprecated/Avatar';
 import { Dropdown as DropdownDeprecated } from '~/shared/ui/deprecated/Popups';
-import { Avatar } from '~/shared/ui/redesigned/Avatar';
-import { Dropdown } from '~/shared/ui/redesigned/Popups';
 import { DropdownItem } from '~/shared/ui/redesigned/Popups';
+import { Dropdown } from '~/shared/ui/redesigned/Popups';
+import { Avatar } from '~/shared/ui/redesigned/Avatar';
 
 export type AccountMenuProps = PropsWithClassName;
 
@@ -26,7 +26,11 @@ const AccountMenu = memo((props: AccountMenuProps) => {
 
   const isUserAdmin = useIsUserAdmin();
   const userData = useUserAuthData();
+  const profile = useUserProfile();
   const userId = useUserId();
+
+  const userAvatarSrc = profile?.avatar ?? '';
+  const avatarUserName = userData?.username ?? '';
 
   const isAdminPanelAvailable = isUserAdmin;
 
@@ -73,15 +77,13 @@ const AccountMenu = memo((props: AccountMenuProps) => {
     },
   ];
 
-  const userAvatarSrc = userData?.avatar ?? '';
-
   return (
     <ToggleFeatures
       feature="redesign"
       on={
         <Dropdown
           direction="bottom-left"
-          trigger={<Avatar src={userAvatarSrc} size="xs" />}
+          trigger={<Avatar src={userAvatarSrc} username={avatarUserName} size="xs" />}
           items={items}
           className={className}
         />

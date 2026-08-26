@@ -9,7 +9,7 @@ describe('getUserId', () => {
 
     const state: DeepPartial<StoreStateSchema> = {
       user: {
-        currentUser: { id: userId, username: 'user' },
+        authData: { id: userId, username: 'user' },
       },
     };
 

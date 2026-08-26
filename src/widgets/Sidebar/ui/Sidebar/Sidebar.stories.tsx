@@ -17,7 +17,7 @@ export const LightNotAuthorized = {} satisfies Story;
 
 export const LightAuthorized = {
   decorators: StoreDecorator({
-    user: { currentUser: { id: '1', username: 'user' } },
+    user: { authData: { id: '1', username: 'user' } },
   }),
 } satisfies Story;
 
@@ -25,6 +25,6 @@ export const DarkNotAuthorized = withOverriddenThemes({})() satisfies Story;
 
 export const DarkAuthorized = withOverriddenThemes({
   decorators: StoreDecorator({
-    user: { currentUser: { id: '1', username: 'user' } },
+    user: { authData: { id: '1', username: 'user' } },
   }),
 })() satisfies Story;

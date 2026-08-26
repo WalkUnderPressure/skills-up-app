@@ -21,8 +21,6 @@ const RequireAuth = memo((props: RequireAuthProps) => {
   const isAuthorized = useIsAuthorized();
   const userRoles = useUserRoles();
 
-  console.log('isAuthorized', isAuthorized);
-
   const isRouteAvailable = useMemo(() => {
     let isAvailable = true;
 

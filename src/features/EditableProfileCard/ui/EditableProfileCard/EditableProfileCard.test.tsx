@@ -22,7 +22,7 @@ const options: ProvidersOptions = {
         form: MockProfileData,
       },
       user: {
-        currentUser: { id: USER_ID },
+        authData: { id: USER_ID },
       },
     },
     initialReducers: {

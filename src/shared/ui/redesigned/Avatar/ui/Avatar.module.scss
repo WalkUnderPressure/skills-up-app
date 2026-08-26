@@ -17,22 +17,23 @@
 }
 
 .avatar-letters {
-    background-color: var(--bg-color);
+    background-color: var(--redesigned-bg);
+    color: var(--redesigned-accent);
     border-radius: var(--radius-full);
     font-weight: 800;
     padding: 4px;
 }
 
 .avatar-fallback {
-    color: var(--bg-color);
+    color: var(--redesigned-accent);
 }
 
-.avatar-inverted {
-    color: var(--inverted-bg-color);
+.xxs {
+    --avatar-size: 32px;
 }
 
 .xs {
-    --avatar-size: 32px;
+    --avatar-size: 42px;
 }
 
 .s {

@@ -108,7 +108,6 @@ const ProfileCardRedesigned = (props: ProfileProps) => {
                   alt="ProfileUserAvatar"
                   size="l"
                   className={classNames(cls.avatar)}
-                  isInverted={true}
                 />
               </HStack>
             )}

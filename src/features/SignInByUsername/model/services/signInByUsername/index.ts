@@ -1,11 +1,16 @@
 import { authApiRoutes } from '~/features/SignInByUsername/api/authApiRoutes';
 import { buildAppAsyncThunk } from '~/app/providers/StoreProvider/api';
 import { SignInErrorCode } from '../../types/SignInSchema';
-import { UserWithAuthData } from '~/entities/User';
+import { User, UserWithAuthData } from '~/entities/User';
 
 export type SignInByUsernameData = {
   username: string;
   password: string;
+};
+
+export type SignInResponseData = {
+  user: User;
+  token: string;
 };
 
 export const [signInByUsername, useSignInByUsername] = buildAppAsyncThunk<
@@ -19,14 +24,17 @@ export const [signInByUsername, useSignInByUsername] = buildAppAsyncThunk<
   } = thunkAPI;
 
   try {
-    const response = await api.post<UserWithAuthData>(authApiRoutes.signIn, signInData);
+    const response = await api.post<SignInResponseData>(authApiRoutes.signIn, signInData);
     const authorizedUserWithToken = response.data;
 
     if (!authorizedUserWithToken.token) {
       throw new Error();
     }
 
-    return authorizedUserWithToken;
+    return {
+      authData: authorizedUserWithToken.user,
+      token: authorizedUserWithToken.token,
+    };
   } catch (error) {
     return rejectWithValue(SignInErrorCode.INCORRECT_DATA);
   }

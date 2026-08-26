@@ -5,7 +5,7 @@ import { buildAppSelector } from '~/shared/lib/store';
 
 export const [useUserRoles, getUserRoles] = buildAppSelector(
   createSelector(
-    [(state: StoreStateSchema) => state.user?.currentUser?.roles],
+    [(state: StoreStateSchema) => state.user?.authData?.roles],
     (roles: Array<string> = []) => (roles.length ? roles : []),
   ),
 );

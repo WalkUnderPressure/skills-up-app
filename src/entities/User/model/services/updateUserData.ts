@@ -15,7 +15,7 @@ export const [updateUserData, useUpdateUserData] = buildAppAsyncThunk<
   const { getState, rejectWithValue, dispatch } = thunkAPI;
 
   const state = getState();
-  const authData = state?.user.currentUser;
+  const authData = state?.user.authData;
   const userId = authData?.id || '';
 
   try {

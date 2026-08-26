@@ -1,8 +1,8 @@
 import { signInByUsername } from '~/features/SignInByUsername/model/services/signInByUsername';
+import { UserStateSchema, User, UserWithAuthData } from '../types/UserStateSchema';
 import { getUserData } from '~/entities/User/model/services/getUserData';
 import LocalStorageMock from '~/shared/config/tests/LocalStorageMock';
 import { LS_JWT_ACCESS_TOKEN } from '~/shared/constants/localStorage';
-import { UserStateSchema, User, UserWithAuthData } from '../types/UserStateSchema';
 import { updateUserData } from '../services/updateUserData';
 import { userActions, userReducer } from './userSlice';
 
@@ -17,41 +17,52 @@ describe('userSlice', () => {
 
   describe('setAuthData reducer', () => {
     test('sets user and does not touch token when token is absent', () => {
-      const initState: UserStateSchema = { currentUser: null, token: null, isInitialized: false };
+      const initState: UserStateSchema = {
+        authData: null,
+        profile: null,
+        token: null,
+        isInitialized: false,
+      };
 
       const actualResult = userReducer(
         initState,
-        userActions.setAuthData({ currentUser: userData, token: null }),
+        userActions.setAuthData({ authData: userData, token: null }),
       );
 
-      expect(actualResult.currentUser).toEqual(userData);
+      expect(actualResult.authData).toEqual(userData);
       expect(actualResult.token).toBeNull();
       expect(localStorageMock.getItem(LS_JWT_ACCESS_TOKEN)).toBe('');
     });
 
     test('sets user and token and writes token to localStorage when token is present', () => {
-      const initState: UserStateSchema = { currentUser: null, token: null, isInitialized: false };
+      const initState: UserStateSchema = {
+        authData: null,
+        profile: null,
+        token: null,
+        isInitialized: false,
+      };
       const token: string = 'test-token';
 
       const actualResult = userReducer(
         initState,
-        userActions.setAuthData({ currentUser: userData, token }),
+        userActions.setAuthData({ authData: userData, token }),
       );
 
-      expect(actualResult.currentUser).toEqual(userData);
+      expect(actualResult.authData).toEqual(userData);
       expect(actualResult.token).toBe(token);
       expect(localStorageMock.getItem(LS_JWT_ACCESS_TOKEN)).toEqual(JSON.stringify(token));
     });
 
     test('setAuthData with falsy token preserves existing token', () => {
       const initState: UserStateSchema = {
-        currentUser: null,
+        authData: null,
+        profile: null,
         token: 'old-token',
         isInitialized: false,
       };
       const actualResult = userReducer(
         initState,
-        userActions.setAuthData({ currentUser: userData, token: null }),
+        userActions.setAuthData({ authData: userData, token: null }),
       );
       expect(actualResult.token).toBe('old-token');
       expect(localStorageMock.getItem(LS_JWT_ACCESS_TOKEN)).toBe('');
@@ -63,11 +74,16 @@ describe('userSlice', () => {
       const token = 'test-token';
       localStorageMock.add({ [LS_JWT_ACCESS_TOKEN]: JSON.stringify(token) });
 
-      const initState: UserStateSchema = { currentUser: userData, token, isInitialized: true };
+      const initState: UserStateSchema = {
+        authData: userData,
+        profile: null,
+        token,
+        isInitialized: true,
+      };
 
       const actualResult = userReducer(initState, userActions.signOut());
 
-      expect(actualResult.currentUser).toBeNull();
+      expect(actualResult.authData).toBeNull();
       expect(actualResult.token).toBeNull();
       expect(localStorageMock.getItem(LS_JWT_ACCESS_TOKEN)).toBe('');
     });
@@ -75,15 +91,23 @@ describe('userSlice', () => {
 
   describe('extraReducers', () => {
     test('signInByUsername.fulfilled sets user and token from payload', () => {
-      const initState: UserStateSchema = { currentUser: null, token: null, isInitialized: false };
-      const payload: UserWithAuthData = { currentUser: userData, token: 'signin-token' };
+      const initState: UserStateSchema = {
+        authData: null,
+        profile: null,
+        token: null,
+        isInitialized: false,
+      };
+      const payload: UserWithAuthData = {
+        authData: userData,
+        token: 'signin-token',
+      };
 
       const actualResult = userReducer(
         initState,
         signInByUsername.fulfilled(payload, '', { username: 'admin', password: '123' }),
       );
 
-      expect(actualResult.currentUser).toEqual(userData);
+      expect(actualResult.authData).toEqual(userData);
       expect(actualResult.token).toBe('signin-token');
       expect(localStorageMock.getItem(LS_JWT_ACCESS_TOKEN)).toEqual(JSON.stringify('signin-token'));
     });
@@ -91,7 +115,8 @@ describe('userSlice', () => {
     test('updateUserData.fulfilled updates user and preserves existing token', () => {
       const existingToken = 'existing-token';
       const initState: UserStateSchema = {
-        currentUser: userData,
+        authData: userData,
+        profile: null,
         token: existingToken,
         isInitialized: true,
       };
@@ -102,27 +127,29 @@ describe('userSlice', () => {
         updateUserData.fulfilled(updatedUser, '', updatedUser),
       );
 
-      expect(actualResult.currentUser).toEqual(updatedUser);
+      expect(actualResult.authData).toEqual(updatedUser);
       expect(actualResult.token).toBe(existingToken);
     });
 
     test('getUserData.fulfilled sets user and preserves existing token', () => {
       const existingToken = 'existing-token';
       const initState: UserStateSchema = {
-        currentUser: null,
+        authData: null,
+        profile: null,
         token: existingToken,
         isInitialized: false,
       };
 
       const actualResult = userReducer(initState, getUserData.fulfilled(userData, '', undefined));
 
-      expect(actualResult.currentUser).toEqual(userData);
+      expect(actualResult.authData).toEqual(userData);
       expect(actualResult.token).toBe(existingToken);
     });
 
     test('getUserData.fulfilled sets isInitialized to true', () => {
       const initState: UserStateSchema = {
-        currentUser: null,
+        authData: null,
+        profile: null,
         token: 'existing-token',
         isInitialized: false,
       };

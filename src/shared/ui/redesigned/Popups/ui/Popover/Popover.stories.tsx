@@ -2,18 +2,14 @@
 import { Meta, StoryObj } from '~/shared/lib/storybook/types';
 
 import withOverriddenThemes from '~/shared/config/storybook/helpers/withOverriddenThemes';
+import { Button } from '~/shared/ui/redesigned/Button';
 import Popover from '.';
-import { Button, ButtonRounded, ButtonTheme } from '~/shared/ui/deprecated/Button';
 
 const meta = {
   title: 'Shared/Deprecated/Popups/Popover',
   component: Popover,
   args: {
-    trigger: (
-      <Button theme={ButtonTheme.BG_INVERTED} rounded={ButtonRounded.M}>
-        Open
-      </Button>
-    ),
+    trigger: <Button variant="fill">Open</Button>,
     children: <span>Some content</span>,
   },
 } satisfies Meta<typeof Popover>;

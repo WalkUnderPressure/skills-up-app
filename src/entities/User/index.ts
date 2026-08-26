@@ -13,9 +13,11 @@ export {
 export { userActions, userReducer, useUserActions } from './model/slices/userSlice';
 
 export { getUserAuthData, useUserAuthData } from './model/selectors/getUserAuthData';
+export { getUserProfileSelector, useUserProfile } from './model/selectors/getUserProfile';
 export { useUserIsInitialized, getUserIsInitialized } from './model/selectors/getUserIsInitialized';
 export { updateUserData, useUpdateUserData } from './model/services/updateUserData';
 export { getUserId, useUserId } from './model/selectors/getUserId';
+export { getUserProfile, useGetUserProfile } from './model/services/getUserProfile';
 export { useGetUserData } from './model/services/getUserData';
 
 // Feature Flags

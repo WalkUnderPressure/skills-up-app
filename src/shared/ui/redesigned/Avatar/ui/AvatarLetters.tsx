@@ -7,10 +7,6 @@ type AvatarProps = {
   username?: string;
 } & PropsWithClassName;
 
-/**
- * Use new UI elements from 'shared/ui/redesigned' folder
- * @deprecated
- */
 const AvatarLetters = (props: AvatarProps) => {
   const { username = 'U', className, size = 'm' } = props;
 

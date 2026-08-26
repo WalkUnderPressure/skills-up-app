@@ -2,8 +2,8 @@
 import { Meta, StoryObj } from '~/shared/lib/storybook/types';
 
 import withOverriddenThemes from '~/shared/config/storybook/helpers/withOverriddenThemes';
+import { Button } from '~/shared/ui/redesigned/Button';
 import Dropdown, { DropdownItem } from '.';
-import { Button, ButtonRounded, ButtonTheme } from '~/shared/ui/deprecated/Button';
 
 const fn = (index: number | string) => () => console.info(`click on: ${index}`);
 
@@ -30,11 +30,7 @@ const meta = {
   title: 'Shared/Deprecated/Popups/Dropdown',
   component: Dropdown,
   args: {
-    trigger: (
-      <Button theme={ButtonTheme.BG_INVERTED} rounded={ButtonRounded.M}>
-        Open
-      </Button>
-    ),
+    trigger: <Button variant="fill">Open</Button>,
     items: ITEMS,
   },
 } satisfies Meta<typeof Dropdown>;
