@@ -1,4 +1,9 @@
-export type { UserStateSchema, User, UserRoles } from './model/types/UserStateSchema';
+export type {
+  UserStateSchema,
+  User,
+  UserWithAuthData,
+  UserRoles,
+} from './model/types/UserStateSchema';
 export {
   getUserRoles,
   getIsUserAdmin,
@@ -11,6 +16,7 @@ export { getUserAuthData, useUserAuthData } from './model/selectors/getUserAuthD
 export { useUserIsInitialized, getUserIsInitialized } from './model/selectors/getUserIsInitialized';
 export { updateUserData, useUpdateUserData } from './model/services/updateUserData';
 export { getUserId, useUserId } from './model/selectors/getUserId';
+export { useGetUserData } from './model/services/getUserData';
 
 // Feature Flags
 export type { FeatureFlags } from './model/types/FeatureFlagsSchema';

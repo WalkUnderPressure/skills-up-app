@@ -29,7 +29,7 @@ import {
 import { signInReducer, useSignInActions } from '../../model/slices/signInSlice';
 import { useSignInByUsername } from '../../model/services/signInByUsername';
 import { getRouteProfile } from '~/shared/constants/appRoutes';
-import { ToggleFeatures, User, useToggleFeatures } from '~/entities/User';
+import { ToggleFeatures, useToggleFeatures } from '~/entities/User';
 import cls from './SignInForm.module.scss';
 
 const reducers: ReducersMap = {
@@ -64,7 +64,13 @@ const SignInForm = memo((props: SignInFormProps) => {
       const isSuccess = result.meta.requestStatus === 'fulfilled';
 
       if (isSuccess) {
-        const authorizedUser = result.payload as User;
+        const authorizedUser = result.payload.currentUser ?? null;
+
+        if (!authorizedUser) {
+          console.error('Authorized user is null');
+          return;
+        }
+
         const userId = authorizedUser.id;
 
         if (authorizedUser?.id) {

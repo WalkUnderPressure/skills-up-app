@@ -14,8 +14,11 @@ type User = {
   settings?: UserSettings;
 };
 
-type UserStateSchema = {
-  authData?: Nullable<User>;
-} & IInitialized;
+export type UserWithAuthData = {
+  currentUser: Nullable<User>;
+  token: Nullable<string>;
+};
+
+type UserStateSchema = UserWithAuthData & IInitialized;
 
 export type { UserStateSchema, User, UserRoles };

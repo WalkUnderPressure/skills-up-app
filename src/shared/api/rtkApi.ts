@@ -1,8 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
+import { LS_JWT_ACCESS_TOKEN } from '~/shared/constants/localStorage';
 import safeJsonParse from '~/shared/lib/helpers/safeJsonParse';
-import { LS_AUTH_USER } from '~/shared/constants/localStorage';
-import { User } from '~/entities/User';
 import { createAuthHeader } from '~/shared/api/common';
 
 const fetchBaseQueryFetchFn = (...args: Parameters<typeof fetch>): ReturnType<typeof fetch> => {
@@ -16,7 +15,7 @@ const rtkApi = createApi({
     fetchFn: fetchBaseQueryFetchFn,
     prepareHeaders: (headers) => {
       if (__PROJECT__ === 'app') {
-        const authToken = safeJsonParse<User>(localStorage.getItem(LS_AUTH_USER))?.id || '';
+        const authToken = safeJsonParse<string>(localStorage.getItem(LS_JWT_ACCESS_TOKEN)) || '';
 
         if (authToken) {
           const authHeader = createAuthHeader(authToken);

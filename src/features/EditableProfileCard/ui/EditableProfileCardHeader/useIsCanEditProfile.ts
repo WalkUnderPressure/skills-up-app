@@ -1,13 +1,13 @@
 import { useUserAuthData } from '~/entities/User';
 import { useProfileData } from '../../model/selectors/getProfileData';
 
-function useIsCanEdit() {
+function useIsCanEditProfile() {
   const userAuthData = useUserAuthData();
   const profileData = useProfileData();
 
-  const isCanEdit = userAuthData?.id === profileData?.userId;
+  const isCanEditProfile = userAuthData?.id === profileData?.userId;
 
-  return isCanEdit;
+  return isCanEditProfile;
 }
 
-export default useIsCanEdit;
+export default useIsCanEditProfile;

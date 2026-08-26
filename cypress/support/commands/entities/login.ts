@@ -1,5 +1,5 @@
 import { authApiRoutes } from '~/features/SignInByUsername/api/authApiRoutes';
-import { LS_AUTH_USER } from '~/shared/constants/localStorage';
+import { LS_JWT_ACCESS_TOKEN } from '~/shared/constants/localStorage';
 import { User } from '~/entities/User';
 
 type UserAuthData = {
@@ -26,7 +26,7 @@ const login = (authData?: UserAuthData) => {
         const userData = response.body;
 
         if (userData.id) {
-          window.localStorage.setItem(LS_AUTH_USER, JSON.stringify(userData));
+          window.localStorage.setItem(LS_JWT_ACCESS_TOKEN, JSON.stringify(userData));
         }
       });
     });

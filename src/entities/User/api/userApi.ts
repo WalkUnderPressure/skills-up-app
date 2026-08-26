@@ -10,6 +10,12 @@ type SetUserSettingsParams = {
 
 const userApi = rtkApi.injectEndpoints({
   endpoints: (build) => ({
+    getUserData: build.query<User, void>({
+      query: () => ({
+        url: usersApiRoutes.me,
+        method: 'GET',
+      }),
+    }),
     updateUserData: build.mutation<User, SetUserSettingsParams>({
       query: ({ userId, userData }) => ({
         url: usersApiRoutes.byId(userId),
@@ -22,5 +28,7 @@ const userApi = rtkApi.injectEndpoints({
 });
 
 export const updateUserDataRequest = userApi.endpoints.updateUserData.initiate;
+export const getUserDataRequest = userApi.endpoints.getUserData.initiate;
 
-export const { useUpdateUserDataMutation: useUpdateUserData } = userApi;
+export const { useUpdateUserDataMutation: useUpdateUserData, useGetUserDataQuery: useGetUserData } =
+  userApi;

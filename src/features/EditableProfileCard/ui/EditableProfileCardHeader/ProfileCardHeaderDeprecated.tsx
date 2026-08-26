@@ -13,7 +13,7 @@ import { EditableProfileDataTestIds } from '../EditableProfileCard.test-ids';
 import { useProfileActions } from '../../model/slices/editableProfileCardSlice';
 import { useUpdateProfileData } from '../../model/services/updateProfileData';
 import { isValidForm } from '../../model/services/validateProfileData';
-import useIsCanEdit from './useIsCanEdit';
+import useIsCanEditProfile from './useIsCanEditProfile';
 
 import cls from './EditableProfileCardHeader.module.scss';
 
@@ -27,7 +27,7 @@ const ProfileCardHeaderDeprecated = (props: ProfileCardHeaderDeprecatedProps) =>
   const { className } = props;
 
   const { t } = useTranslation('pages.profile');
-  const isCanEdit = useIsCanEdit();
+  const isCanEdit = useIsCanEditProfile();
 
   const validationErrors: ProfileValidationErrors = useProfileValidationErrors() || {};
   const errorData = useProfileErrorData();

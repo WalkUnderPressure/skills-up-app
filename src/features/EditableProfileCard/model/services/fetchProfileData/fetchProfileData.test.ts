@@ -10,7 +10,7 @@ describe('fetchProfileData', () => {
     const userId = '1';
 
     const thunk = new TestAsyncThunk(fetchProfileData, {
-      user: { authData: { id: userId } },
+      user: { currentUser: { id: userId } },
     });
 
     thunk.api.get.mockReturnValue(
@@ -31,7 +31,7 @@ describe('fetchProfileData', () => {
     const userId = '1';
 
     const thunk = new TestAsyncThunk(fetchProfileData, {
-      user: { authData: { id: userId } },
+      user: { currentUser: { id: userId } },
     });
 
     thunk.api.get.mockReturnValue(
