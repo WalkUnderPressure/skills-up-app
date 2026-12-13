@@ -4,7 +4,7 @@ import withOverriddenThemes from '~/shared/config/storybook/helpers/withOverridd
 import Card from './Card';
 
 const meta = {
-  title: 'Shared/Deprecated/Card',
+  title: 'Shared/Redesigned/Card',
   component: Card,
 } satisfies Meta<typeof Card>;
 

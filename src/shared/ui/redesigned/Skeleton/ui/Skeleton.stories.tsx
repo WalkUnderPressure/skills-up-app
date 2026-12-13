@@ -4,7 +4,7 @@ import withOverriddenThemes from '~/shared/config/storybook/helpers/withOverridd
 import Skeleton from './Skeleton';
 
 const meta = {
-  title: 'Shared/Deprecated/Skeleton',
+  title: 'Shared/Redesigned/Skeleton',
   component: Skeleton,
 } satisfies Meta<typeof Skeleton>;
 

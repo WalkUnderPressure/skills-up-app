@@ -6,7 +6,7 @@ import { Button } from '~/shared/ui/redesigned/Button';
 import Popover from '.';
 
 const meta = {
-  title: 'Shared/Deprecated/Popups/Popover',
+  title: 'Shared/Redesigned/Popups/Popover',
   component: Popover,
   args: {
     trigger: <Button variant="fill">Open</Button>,

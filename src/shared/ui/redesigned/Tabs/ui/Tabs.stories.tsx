@@ -5,7 +5,7 @@ import { Meta, StoryObj } from '~/shared/lib/storybook/types';
 import Tabs from './Tabs';
 
 const meta = {
-  title: 'Shared/Deprecated/Tabs',
+  title: 'Shared/Redesigned/Tabs',
   component: Tabs,
   args: {
     tabs: [

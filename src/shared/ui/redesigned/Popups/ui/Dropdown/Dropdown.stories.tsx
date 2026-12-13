@@ -27,7 +27,7 @@ const ITEMS: Array<DropdownItem> = [
 ];
 
 const meta = {
-  title: 'Shared/Deprecated/Popups/Dropdown',
+  title: 'Shared/Redesigned/Popups/Dropdown',
   component: Dropdown,
   args: {
     trigger: <Button variant="fill">Open</Button>,

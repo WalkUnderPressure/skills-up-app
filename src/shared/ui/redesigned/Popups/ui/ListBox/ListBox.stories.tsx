@@ -27,7 +27,7 @@ const RenderListBox = (props: ListBoxProps) => {
 };
 
 const meta = {
-  title: 'Shared/Deprecated/Popups/ListBox',
+  title: 'Shared/Redesigned/Popups/ListBox',
   component: ListBox,
   args: {
     label: 'Select item',

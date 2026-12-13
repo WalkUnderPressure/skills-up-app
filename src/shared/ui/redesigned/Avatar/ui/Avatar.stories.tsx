@@ -6,7 +6,7 @@ import Avatar from './Avatar';
 import RomeImg from '~/shared/assets/images/rome.jpg';
 
 const meta = {
-  title: 'Shared/Deprecated/Avatar',
+  title: 'Shared/Redesigned/Avatar',
   component: Avatar,
   args: {
     src: RomeImg,
