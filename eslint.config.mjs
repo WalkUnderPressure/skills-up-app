@@ -44,6 +44,7 @@ export default tseslint.config(
       '**/identity-obj-proxy-esm.js',
       'loki.config.js',
       '.fttemplates',
+      'notes',
     ],
   },
   js.configs.recommended,

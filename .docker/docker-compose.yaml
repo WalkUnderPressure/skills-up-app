@@ -1,0 +1,28 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile.dev
+    ports:
+      - "3000:3000"
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+          initial_sync: true
+        - action: sync+restart
+          path: ./webpack.config.ts
+          target: /app/webpack.config.ts
+        - action: rebuild
+          path: ./package.json
+        - action: rebuild
+          path: ./package-lock.json
+
+  prod:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+    ports:
+      - "3000:80"
+    restart: unless-stopped
