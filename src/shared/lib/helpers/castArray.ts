@@ -12,7 +12,7 @@ function castArray<T>(...args: Array<unknown>): Array<T> {
     return [];
   }
 
-  const value = args[0];
+  const value = args[0] as T;
 
   return Array.isArray(value) ? value : [value];
 }
