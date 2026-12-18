@@ -9,7 +9,7 @@ export type SubmitErrorData = {
 
 export const [updateUserData, useUpdateUserData] = buildAppAsyncThunk<
   User,
-  DeepPartial<Pick<User, 'settings' | 'features'>>,
+  DeepPartial<Pick<User, 'settings' | 'features' | 'jsonSettings'>>,
   SubmitErrorData
 >('user/updateUserData', async (newUserData, thunkAPI) => {
   const { getState, rejectWithValue, dispatch } = thunkAPI;

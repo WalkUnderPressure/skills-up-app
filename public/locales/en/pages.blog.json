@@ -22,5 +22,7 @@
     "rated": "Thanks You have already rated this post!",
     "feedback": "Write your feedback about the post here",
     "add-commentary": "Add commentary"
-  }
+  },
+  "greeting": "Welcome to the blog!",
+  "greeting_description": "Here you can find the latest posts. Use filters and search to find what you are looking for."
 }

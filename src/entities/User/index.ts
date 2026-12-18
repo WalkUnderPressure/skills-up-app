@@ -29,3 +29,4 @@ export { default as ToggleFeatures } from './ui/ToggleFeatures';
 // Settings
 export type { UserSettings } from './model/types/UserSettingsSchema';
 export { useUserSettings, getUserSettings } from './model/selectors/getUserSettings';
+export { useUserJsonSettings, getUserJsonSettings } from './model/selectors/getUserJsonSettings';

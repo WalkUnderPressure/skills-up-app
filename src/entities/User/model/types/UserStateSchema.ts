@@ -1,6 +1,7 @@
 import IInitialized from '~/shared/types/IInitialized';
 import { FeatureFlags } from './FeatureFlagsSchema';
 import { UserSettings } from './UserSettingsSchema';
+import { UserJsonSettings } from './UserJsonSettings';
 import { Profile } from '~/entities/Profile';
 
 // TODO: Need add system like here: https://github.com/WebDevSimplified/permission-system/tree/main
@@ -12,6 +13,7 @@ type User = {
   roles?: Array<UserRoles>;
   features?: FeatureFlags;
   settings?: UserSettings;
+  jsonSettings?: UserJsonSettings;
 };
 
 export type UserWithAuthData = {
