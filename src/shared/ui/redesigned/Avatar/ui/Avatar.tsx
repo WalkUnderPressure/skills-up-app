@@ -12,10 +12,11 @@ type AvatarProps = {
   src: string;
   alt?: string;
   username?: string;
-} & PropsWithClassName;
+} & PropsWithClassName &
+  PropsWithDataTestId;
 
 const Avatar = (props: AvatarProps) => {
-  const { src, alt, className, size = 'm', username = '' } = props;
+  const { src, alt, className, size = 'm', username = '', 'data-testid': dataTestId } = props;
 
   const avatarWithSizeClass = classNames(cls.avatar, {}, [cls[size]]);
 
@@ -29,6 +30,7 @@ const Avatar = (props: AvatarProps) => {
       ErrorFallback={ErrorFallback}
       src={src}
       alt={alt}
+      data-testid={dataTestId}
       className={classNames(avatarWithSizeClass, {}, [className])}
     />
   );

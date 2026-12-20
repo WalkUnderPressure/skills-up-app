@@ -1,12 +1,13 @@
 import { PayloadAction } from '@reduxjs/toolkit';
 
 import { signInByUsername } from '~/features/SignInByUsername/model/services/signInByUsername';
+import { signOutByUsername } from '~/features/SignInByUsername/model/services/signOutByUsername';
 import { UserStateSchema, UserWithAuthData } from '../types/UserStateSchema';
-import { LS_JWT_ACCESS_TOKEN } from '~/shared/constants/localStorage';
 import { updateUserData } from '../services/updateUserData';
 import { getUserProfile } from '../services/getUserProfile';
 import { getUserData } from '../services/getUserData';
 import { buildAppSlice } from '~/shared/lib/store';
+import { LS_USER_DATA } from '~/shared/constants/localStorage';
 
 const setUserData = (state: UserStateSchema, action: PayloadAction<UserWithAuthData>) => {
   userSlice.caseReducers.setAuthData(state, action);
@@ -15,7 +16,6 @@ const setUserData = (state: UserStateSchema, action: PayloadAction<UserWithAuthD
 const initialState: UserStateSchema = {
   authData: null,
   profile: null,
-  token: null,
   isInitialized: false,
 };
 
@@ -28,24 +28,26 @@ export const userSlice = buildAppSlice({
 
       state.authData = userData.authData;
 
-      if (userData.token) {
-        state.token = userData.token;
-        localStorage.setItem(LS_JWT_ACCESS_TOKEN, JSON.stringify(userData.token));
+      if (userData.authData?.id) {
+        localStorage.setItem(LS_USER_DATA, JSON.stringify(userData.authData));
       }
     },
     signOut(state) {
       state.authData = null;
-      state.token = null;
-      localStorage.removeItem(LS_JWT_ACCESS_TOKEN);
+      localStorage.removeItem(LS_USER_DATA);
     },
   },
   extraReducers: (builder) => {
     builder.addCase(signInByUsername.fulfilled, setUserData);
 
+    builder.addCase(signOutByUsername.fulfilled, (state) => {
+      state.authData = null;
+    });
+
     builder.addCase(updateUserData.fulfilled, (state, action) => {
       setUserData(state, {
         ...action,
-        payload: { authData: action.payload, token: state.token },
+        payload: { authData: action.payload },
       });
     });
 
@@ -53,7 +55,7 @@ export const userSlice = buildAppSlice({
       state.isInitialized = true;
       setUserData(state, {
         ...action,
-        payload: { authData: action.payload, token: state.token },
+        payload: { authData: action.payload },
       });
     });
 

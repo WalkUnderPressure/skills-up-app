@@ -1,6 +1,6 @@
 import { authApiRoutes } from '~/features/SignInByUsername/api/authApiRoutes';
-import { LS_JWT_ACCESS_TOKEN } from '~/shared/constants/localStorage';
-import { User } from '~/entities/User';
+import { LS_USER_DATA } from '~/shared/constants/localStorage';
+import { SignInResponseData } from '~/features/SignInByUsername';
 
 type UserAuthData = {
   username?: string;
@@ -8,14 +8,12 @@ type UserAuthData = {
 };
 
 const login = (authData?: UserAuthData) => {
-  const API_URL = Cypress.expose('API_URL');
-
-  cy.env(['auth']).then(({ auth }) => {
+  cy.env(['API_URL', 'auth']).then(({ API_URL, auth }) => {
     const username = authData?.username ?? auth.username;
     const password = authData?.password ?? auth.password;
 
     cy.session([username, password], () => {
-      cy.request<User>({
+      cy.request<SignInResponseData>({
         method: 'POST',
         url: `${API_URL}${authApiRoutes.signIn}`,
         body: {
@@ -23,10 +21,10 @@ const login = (authData?: UserAuthData) => {
           password,
         },
       }).then((response) => {
-        const userData = response.body;
+        const userData = response.body.user;
 
         if (userData.id) {
-          window.localStorage.setItem(LS_JWT_ACCESS_TOKEN, JSON.stringify(userData));
+          window.localStorage.setItem(LS_USER_DATA, JSON.stringify(userData));
         }
       });
     });

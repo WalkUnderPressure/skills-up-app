@@ -1,9 +1,9 @@
-import { HomePageDataTestId } from '~/pages/HomePage/constants';
-import { SignInBtnDataTestId } from '~/widgets/Navbar/constants';
-import { ProfilePageDataTestId } from '~/pages/ProfilePage/constants';
 import { getRouteBlog, getRouteHome, getRouteProfile } from '~/shared/constants/appRoutes';
-import { getUserDataFromLS } from 'cypress/common/getUserDataFromLS';
+import { ProfilePageDataTestId } from '~/pages/ProfilePage/constants';
+import { getUserDataFromLS } from '../../common/getUserDataFromLS';
 import { BlogPageDataTestIds } from '~/pages/BlogPage/constants';
+import { SignInBtnDataTestId } from '~/widgets/Navbar/constants';
+import { HomePageDataTestId } from '~/pages/HomePage/constants';
 
 describe('Routing', () => {
   describe('User NOT Authorized', () => {

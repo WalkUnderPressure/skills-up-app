@@ -7,19 +7,16 @@ import { signInByUsername, SignInByUsernameData, SignInResponseData } from '.';
 
 describe('signInByUsername', () => {
   test('successful sign-in', async () => {
-    const testToken: string = 'test_token';
     const testUser: User = {
       id: '1',
       username: 'admin',
     };
 
     const userData: UserWithAuthData = {
-      token: testToken,
       authData: testUser,
     };
 
     const signInResponseData: SignInResponseData = {
-      token: testToken,
       user: testUser,
     };
 

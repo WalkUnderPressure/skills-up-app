@@ -18,14 +18,22 @@ type AvatarProps = {
   src: string;
   alt?: string;
   isInverted?: boolean;
-} & PropsWithClassName;
+} & PropsWithClassName &
+  PropsWithDataTestId;
 
 /**
  * Use new UI elements from 'shared/ui/redesigned' folder
  * @deprecated
  */
 const Avatar = (props: AvatarProps) => {
-  const { src, alt, className, size = AvatarSize.M, isInverted = false } = props;
+  const {
+    src,
+    alt,
+    className,
+    size = AvatarSize.M,
+    isInverted = false,
+    'data-testid': dataTestId,
+  } = props;
 
   const avatarWithSizeClass = classNames(cls.avatar, {}, [cls[size]]);
 
@@ -51,6 +59,7 @@ const Avatar = (props: AvatarProps) => {
       ErrorFallback={ErrorFallback}
       src={src}
       alt={alt}
+      data-testid={dataTestId}
       className={classNames(avatarWithSizeClass, {}, [className])}
     />
   );

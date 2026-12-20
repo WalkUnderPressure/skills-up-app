@@ -11,6 +11,7 @@ import { Tabs } from '~/shared/ui/redesigned/Tabs';
 import { Text } from '~/shared/ui/redesigned/Text';
 
 import SearchIcon from '~/shared/assets/icons/search.svg';
+import { BlogPageDataTestIds } from '~/pages/BlogPage/constants';
 
 type BlogPageFiltersRedesignedProps = PropsWithClassName;
 
@@ -40,6 +41,7 @@ const BlogPageFiltersRedesigned = (props: BlogPageFiltersRedesignedProps) => {
             }}
           />
         }
+        data-testid={BlogPageDataTestIds.SearchAndFilters.Input}
       />
 
       <VStack gap="8">
@@ -50,6 +52,7 @@ const BlogPageFiltersRedesigned = (props: BlogPageFiltersRedesignedProps) => {
           onTabClick={blogSearchAndFilters.filterTag.onChange}
           value={blogSearchAndFilters.filterTag.value}
           wrapItems={true}
+          data-testid={BlogPageDataTestIds.SearchAndFilters.TagTabs}
         />
       </VStack>
 
@@ -61,12 +64,14 @@ const BlogPageFiltersRedesigned = (props: BlogPageFiltersRedesignedProps) => {
             items={sortFieldOptions}
             onChange={blogSearchAndFilters.sortField.onChange}
             value={blogSearchAndFilters.sortField.value}
+            data-testid={BlogPageDataTestIds.SearchAndFilters.SortField}
           />
 
           <ListBox
             items={orderOptions}
             onChange={blogSearchAndFilters.sortOrder.onChange}
             value={blogSearchAndFilters.sortOrder.value}
+            data-testid={BlogPageDataTestIds.SearchAndFilters.SortOrder}
           />
         </VStack>
       </VStack>

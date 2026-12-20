@@ -18,7 +18,6 @@ type User = {
 
 export type UserWithAuthData = {
   authData: Nullable<User>;
-  token: Nullable<string>;
 };
 
 type UserStateSchema = {

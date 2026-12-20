@@ -54,7 +54,9 @@ const Dropdown = (props: DropdownProps) => {
             return (
               <MenuItem key={id} as={AppLink} to={href} disabled={disabled}>
                 {({ focus, disabled }: ItemRenderPropArg) => (
-                  <span className={itemClassName({ focus, disabled })}>{itemContent}</span>
+                  <span data-testid={String(id)} className={itemClassName({ focus, disabled })}>
+                    {itemContent}
+                  </span>
                 )}
               </MenuItem>
             );
@@ -67,6 +69,7 @@ const Dropdown = (props: DropdownProps) => {
                   type="button"
                   disabled={disabled}
                   onClick={onClick}
+                  data-testid={String(id)}
                   className={itemClassName({ focus, disabled })}
                 >
                   {itemContent}

@@ -6,11 +6,11 @@ const SITE_URL: string = `http://localhost:${APP_PORT}`;
 const API_URL: string = 'http://localhost:7000';
 
 export default defineConfig({
-  allowCypressEnv: false,
   expose: {
     API_URL,
   },
   env: {
+    API_URL,
     auth: {
       username: 'user',
       password: 'user',

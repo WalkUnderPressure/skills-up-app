@@ -1,4 +1,4 @@
-import { getDataTestIdSelector } from 'cypress/support/commands/elements';
+import { getDataTestIdSelector } from 'cypress/support/commands/common/elements';
 import { BlogPageDataTestIds } from '~/pages/BlogPage/constants';
 import { getRouteBlog } from '~/shared/constants/appRoutes';
 

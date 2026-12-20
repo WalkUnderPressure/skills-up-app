@@ -1,6 +1,6 @@
 import { AddCommentaryFormDataTestIds } from '~/features/AddCommentaryForm/constants';
-import { CommentaryCardDataTestIds } from '~/entities/Commentary/constants';
 import { StarRatingDataTestIds } from '~/shared/ui/deprecated/StarRating/constants';
+import { CommentaryCardDataTestIds } from '~/entities/Commentary/constants';
 import { getRoutePost } from '~/shared/constants/appRoutes';
 
 let postId: string = '';
@@ -36,7 +36,7 @@ describe('Check Post page functionality', () => {
 
   it('should have list of recommendations', () => {});
 
-  it.skip('set post rating', () => {
+  it('set post rating', () => {
     const newPostRating = 4;
 
     cy.addRating(newPostRating);
@@ -55,7 +55,7 @@ describe('Check Post page functionality', () => {
   it('Check add post commentary', () => {
     const testCommentaryText = 'This post was commented!';
 
-    cy.getByDataTestId(AddCommentaryFormDataTestIds.Form).scrollIntoView();
+    cy.getByDataTestId(AddCommentaryFormDataTesignOutstIds.Form).scrollIntoView();
     cy.addCommentary(testCommentaryText);
     cy.getByDataTestId(AddCommentaryFormDataTestIds.Input).should('be.empty');
 

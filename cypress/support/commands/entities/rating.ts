@@ -1,5 +1,5 @@
+import { StarRatingDataTestIds } from '~/shared/ui/deprecated/StarRating/constants';
 import { PostRatingDataTestIds } from '~/features/PostRating/constants';
-import { StarRatingDataTestIds } from '~/shared/ui/StarRating/constants';
 
 const addRating = (ratingValue: number) => {
   cy.getByDataTestId(StarRatingDataTestIds.Section).scrollIntoView();

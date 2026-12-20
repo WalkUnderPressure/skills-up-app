@@ -10,7 +10,6 @@ export type SignInByUsernameData = {
 
 export type SignInResponseData = {
   user: User;
-  token: string;
 };
 
 export const [signInByUsername, useSignInByUsername] = buildAppAsyncThunk<
@@ -25,15 +24,14 @@ export const [signInByUsername, useSignInByUsername] = buildAppAsyncThunk<
 
   try {
     const response = await api.post<SignInResponseData>(authApiRoutes.signIn, signInData);
-    const authorizedUserWithToken = response.data;
+    const { user } = response.data;
 
-    if (!authorizedUserWithToken.token) {
+    if (!user) {
       throw new Error();
     }
 
     return {
-      authData: authorizedUserWithToken.user,
-      token: authorizedUserWithToken.token,
+      authData: user,
     };
   } catch (error) {
     return rejectWithValue(SignInErrorCode.INCORRECT_DATA);

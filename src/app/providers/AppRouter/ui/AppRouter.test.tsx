@@ -88,7 +88,6 @@ describe('app/providers/AppRouter', () => {
           user: {
             isInitialized: true,
             authData: { id: '1', roles: ['ADMIN'] },
-            token: 'test-token',
           },
         },
       },

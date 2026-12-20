@@ -1,6 +1,3 @@
-import { getUserDataFromLS } from '../../../common/getUserDataFromLS';
-import { createAuthHeader } from '~/shared/api/common';
-
 type RequestWithAuthParams<TData = unknown> = {
   url: string;
   method?: HttpMethod;
@@ -14,26 +11,14 @@ const requestWithAuth = <TResponse = unknown, TData = unknown>(
 ): Cypress.Chainable<Cypress.Response<TResponse>> => {
   const { url, headers = {}, method = 'GET', data, failOnStatusCode = true } = params;
 
-  const userData = getUserDataFromLS();
-
-  if (!userData?.id) {
-    throw new Error(
-      'requestWithAuth: no user id found in local storage - make sure the user is logged in before calling this command',
-    );
-  }
-
-  const requestHeaders = createAuthHeader(userData.id);
-  const API_URL = Cypress.expose('API_URL');
-
-  return cy.request<TResponse>({
-    method,
-    url: `${API_URL}${url}`,
-    failOnStatusCode,
-    headers: {
-      ...requestHeaders,
-      ...headers,
-    },
-    ...(data !== undefined ? { body: data } : {}),
+  return cy.env(['API_URL']).then(({ API_URL }) => {
+    return cy.request<TResponse>({
+      method,
+      url: `${API_URL}${url}`,
+      failOnStatusCode,
+      headers,
+      ...(data !== undefined ? { body: data } : {}),
+    });
   });
 };
 

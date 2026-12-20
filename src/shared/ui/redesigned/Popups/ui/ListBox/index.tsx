@@ -30,10 +30,11 @@ export type ListBoxProps<T = string> = {
   readOnly?: boolean;
   direction?: PopupDirection;
   label?: string;
-} & PropsWithClassName;
+} & PropsWithClassName &
+  PropsWithDataTestId;
 
 const ListBox = <T extends string = string>(props: ListBoxProps<T>) => {
-  const { defaultValue, onChange, disabled, readOnly } = props;
+  const { defaultValue, onChange, disabled, readOnly, ['data-testid']: dataTestId } = props;
   const { direction = 'bottom-right', label } = props;
   const { className, items = [], value } = props;
 
@@ -54,7 +55,7 @@ const ListBox = <T extends string = string>(props: ListBoxProps<T>) => {
       {label && <HListboxLabel className={classNames(cls.label)}>{label}</HListboxLabel>}
 
       <div className={classNames(cls['btn-wrapper'])}>
-        <HListboxButton disabled={isDisabled} as={Fragment}>
+        <HListboxButton disabled={isDisabled} as={Fragment} data-testid={dataTestId}>
           <Button disabled={isDisabled} className={cls['trigger-btn']}>
             {valueToShow?.label ?? '...'}
 
