@@ -4,7 +4,6 @@ import { UserSettings } from './UserSettingsSchema';
 import { UserJsonSettings } from './UserJsonSettings';
 import { Profile } from '~/entities/Profile';
 
-// TODO: Need add system like here: https://github.com/WebDevSimplified/permission-system/tree/main
 type UserRoles = 'GUEST' | 'USER' | 'ADMIN';
 
 type User = {

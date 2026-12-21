@@ -18,10 +18,7 @@ describe('<EditableProfileCard />', () => {
           },
           initialState: {
             user: {
-              currentUser: {
-                id: ProfileUserId,
-                roles: ['USER'],
-              },
+              authData: { id: ProfileUserId, roles: ['USER'] },
             },
           },
         },

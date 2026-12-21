@@ -1,7 +1,7 @@
 import { buildAppSelector } from '~/shared/lib/store';
 import { Post } from '../types/Post';
 
-export const [usePostDetails, getPostDetails] = buildAppSelector((state): Nullable<Post> => {
+export const [usePostDetails, getPostDetails] = buildAppSelector((state): Nullish<Post> => {
   return state.postDetails?.data;
 });
 

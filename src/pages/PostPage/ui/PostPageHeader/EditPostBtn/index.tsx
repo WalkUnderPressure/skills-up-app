@@ -2,8 +2,8 @@ import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { useIsUserCanEditPost } from '../../../model/selectors/postSelectors';
 import { Button, ButtonRounded, ButtonSize, ButtonTheme } from '~/shared/ui/deprecated/Button';
+import { usePermission } from '~/shared/lib/permissions/usePermission';
 import { getRoutePostEdit } from '~/shared/constants/appRoutes';
 import { usePostDetails } from '~/entities/Post';
 import classNames from '~/shared/lib/classNames';
@@ -19,8 +19,13 @@ const EditPostBtn = (props: EditPostBtnProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const isUserCanEditPost = useIsUserCanEditPost();
   const postData = usePostDetails();
+
+  const canEditPost = usePermission({
+    resource: 'posts',
+    action: 'update',
+    data: postData ?? undefined,
+  });
 
   const onEditClick = useCallback(() => {
     let postEditUrl = '';
@@ -36,7 +41,7 @@ const EditPostBtn = (props: EditPostBtnProps) => {
 
   return (
     <>
-      {isUserCanEditPost && (
+      {canEditPost && (
         <Button
           theme={ButtonTheme.BG_INVERTED}
           rounded={ButtonRounded.L}

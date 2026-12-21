@@ -41,7 +41,8 @@ declare type PartialRecord<K, T> = {
   [P in K]?: T;
 };
 
-declare type Nullable<T> = T | null | undefined;
+declare type Nullable<T> = T | null;
+declare type Nullish<T> = T | null | undefined;
 
 declare type EmptyObject = Record<string, never>;
 
@@ -63,4 +64,16 @@ declare type PropsWithClassName = {
 
 declare type PropsWithDataTestId = {
   'data-testid'?: string;
+};
+
+declare type CypressEnvKey = 'API_URL' | 'auth';
+
+declare type CypressUserAuthData = {
+  username: string;
+  password: string;
+};
+
+declare type CypressEnvMap = {
+  API_URL: string;
+  auth: CypressUserAuthData;
 };

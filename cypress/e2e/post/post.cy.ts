@@ -55,7 +55,7 @@ describe('Check Post page functionality', () => {
   it('Check add post commentary', () => {
     const testCommentaryText = 'This post was commented!';
 
-    cy.getByDataTestId(AddCommentaryFormDataTesignOutstIds.Form).scrollIntoView();
+    cy.getByDataTestId(AddCommentaryFormDataTestIds.Form).scrollIntoView();
     cy.addCommentary(testCommentaryText);
     cy.getByDataTestId(AddCommentaryFormDataTestIds.Input).should('be.empty');
 

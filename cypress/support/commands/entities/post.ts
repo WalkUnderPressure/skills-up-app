@@ -10,6 +10,7 @@ const DEFAULT_MOCK_POST_DATA: Post = {
   views: 681,
   createdAt: 1724270894246,
   tags: ['IT'],
+  published: true,
   blocks: [
     {
       id: '1',

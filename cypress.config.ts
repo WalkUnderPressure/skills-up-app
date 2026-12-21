@@ -15,7 +15,7 @@ export default defineConfig({
       username: 'user',
       password: 'user',
     },
-  },
+  } satisfies CypressEnvMap,
   e2e: {
     baseUrl: SITE_URL,
   },

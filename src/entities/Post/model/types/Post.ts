@@ -68,6 +68,7 @@ interface Post {
   blocks: Array<PostBlock>;
   profile?: Profile;
   userId?: string;
+  published: boolean;
 }
 
 type PostSearchAndFiltering = SearchAndFiltering & {

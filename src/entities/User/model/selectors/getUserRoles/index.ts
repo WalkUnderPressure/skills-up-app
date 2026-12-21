@@ -1,12 +1,13 @@
 import { createSelector } from '@reduxjs/toolkit';
 
 import { StoreStateSchema } from '~/app/providers/StoreProvider';
+import { UserRoles } from '~/entities/User';
 import { buildAppSelector } from '~/shared/lib/store';
 
 export const [useUserRoles, getUserRoles] = buildAppSelector(
   createSelector(
     [(state: StoreStateSchema) => state.user?.authData?.roles],
-    (roles: Array<string> = []) => (roles.length ? roles : []),
+    (roles: Array<UserRoles> = []) => (roles.length ? roles : []),
   ),
 );
 

@@ -9,6 +9,7 @@ const MockPostDetailsData: Post = {
   views: 681,
   createdAt: 1724270894246,
   tags: [PostTagsMap.IT],
+  published: true,
   blocks: [
     {
       id: '1',
@@ -73,6 +74,7 @@ const MockPostDetailsDataTwo: Post = {
   views: 991,
   createdAt: 1724548384024,
   tags: [PostTagsMap.SCIENCE],
+  published: true,
   blocks: [
     {
       id: '1',

@@ -1,7 +1,6 @@
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { ToggleFeatures, useUserProfile } from '~/entities/User';
 
 import {
   getRouteAdminPanel,
@@ -9,10 +8,11 @@ import {
   getRoutePostCreate,
   getRouteProfile,
 } from '~/shared/constants/appRoutes';
-import { useIsUserAdmin, useUserAuthData, useUserId } from '~/entities/User';
-import { useSignOutByUsername } from '~/features/SignInByUsername';
+import { ToggleFeatures, useUserProfile, useUserAuthData, useUserId } from '~/entities/User';
 import { Avatar as AvatarDeprecated, AvatarSize } from '~/shared/ui/deprecated/Avatar';
 import { Dropdown as DropdownDeprecated } from '~/shared/ui/deprecated/Popups';
+import { usePermission } from '~/shared/lib/permissions/usePermission';
+import { useSignOutByUsername } from '~/features/SignInByUsername';
 import { DropdownItem } from '~/shared/ui/redesigned/Popups';
 import { Dropdown } from '~/shared/ui/redesigned/Popups';
 import { Avatar } from '~/shared/ui/redesigned/Avatar';
@@ -26,7 +26,8 @@ const AccountMenu = memo((props: AccountMenuProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const isUserAdmin = useIsUserAdmin();
+  const canManagePosts = usePermission({ resource: 'posts', action: 'update' });
+  const canCreatePost = usePermission({ resource: 'posts', action: 'create' });
   const userData = useUserAuthData();
   const profile = useUserProfile();
   const userId = useUserId();
@@ -34,7 +35,7 @@ const AccountMenu = memo((props: AccountMenuProps) => {
   const userAvatarSrc = profile?.avatar ?? '';
   const avatarUserName = userData?.username ?? '';
 
-  const isAdminPanelAvailable = isUserAdmin;
+  const isAdminPanelAvailable = canManagePosts;
 
   const signOutByUsername = useSignOutByUsername();
 
@@ -67,11 +68,15 @@ const AccountMenu = memo((props: AccountMenuProps) => {
           },
         ]
       : []),
-    {
-      id: AccountMenuDataTestIds.postDataTestId,
-      content: t('create_post', { defaultValue: 'Create post' }),
-      onClick: onClickCreatePost,
-    },
+    ...(canCreatePost
+      ? [
+          {
+            id: AccountMenuDataTestIds.postDataTestId,
+            content: t('create_post', { defaultValue: 'Create post' }),
+            onClick: onClickCreatePost,
+          },
+        ]
+      : []),
     {
       id: AccountMenuDataTestIds.signOutDataTestId,
       content: t('sign_out.action', { defaultValue: 'Sign out' }),

@@ -1,10 +1,3 @@
-type CypressEnvKey = 'API_URL' | 'auth';
-
-type CypressEnvMap = {
-  API_URL: string;
-  auth: { username: string; password: string };
-};
-
 declare namespace Cypress {
   interface Chainable {
     /**

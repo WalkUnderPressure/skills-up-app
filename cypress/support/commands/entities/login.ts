@@ -2,10 +2,7 @@ import { authApiRoutes } from '~/features/SignInByUsername/api/authApiRoutes';
 import { LS_USER_DATA } from '~/shared/constants/localStorage';
 import { SignInResponseData } from '~/features/SignInByUsername';
 
-type UserAuthData = {
-  username?: string;
-  password?: string;
-};
+type UserAuthData = Partial<CypressUserAuthData>;
 
 const login = (authData?: UserAuthData) => {
   cy.env(['API_URL', 'auth']).then(({ API_URL, auth }) => {
