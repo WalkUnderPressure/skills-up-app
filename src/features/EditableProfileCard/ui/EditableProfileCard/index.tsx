@@ -65,7 +65,7 @@ const EditableProfileCard = memo((props: EditableProfileCardProps) => {
           isReadonly={isReadonly}
           errorData={errorData}
           onChange={onChangeInputValue}
-          isDisabled={isSaving}
+          isDisabled={isSaving || isReadonly}
           validationErrors={validationErrors}
         />
       </VStack>
