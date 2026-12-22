@@ -1,0 +1,66 @@
+{
+  "pageTitle": "Admin panel",
+  "pageEyebrow": "Administration",
+  "pageDescription": "Manage your community and keep content running smoothly.",
+  "descriptions": {
+    "users": "Review accounts, roles, and registration dates.",
+    "posts": "Review publication status, authors, and engagement."
+  },
+  "search": "Search",
+  "columns": {
+    "id": "ID",
+    "username": "Username",
+    "roles": "Roles",
+    "createdAt": "Created at",
+    "title": "Title",
+    "subtitle": "Subtitle",
+    "status": "Status",
+    "views": "Views",
+    "authorId": "Author ID",
+    "author": "Author"
+  },
+  "roles": {
+    "admin": "Admin",
+    "user": "User",
+    "guest": "Guest"
+  },
+  "authorUnavailable": "Unavailable",
+  "views": {
+    "label": "Admin tables",
+    "users": "Users",
+    "posts": "Posts"
+  },
+  "filters": {
+    "all": "All",
+    "from": "From",
+    "to": "To"
+  },
+  "status": {
+    "updating": "Updating results…",
+    "outOfRange": "This page is beyond the last page of results.",
+    "goToLastPage": "Go to last page",
+    "error": "Unable to load table data: {{message}}",
+    "unknownError": "Unknown error",
+    "retry": "Retry",
+    "loading": "Loading results…",
+    "empty": "No results found.",
+    "rowCount": "{{count}} rows",
+    "published": "Published",
+    "draft": "Draft"
+  },
+  "summary": {
+    "label": "Matching records"
+  },
+  "sorting": {
+    "ascending": "ascending",
+    "descending": "descending",
+    "notSorted": "not sorted",
+    "buttonLabel": "Sort by {{field}}; currently {{direction}}"
+  },
+  "pagination": {
+    "pageStatus": "Page {{page}} of {{pageCount}} ({{rowCount}} total)",
+    "previous": "Previous",
+    "next": "Next",
+    "rowsPerPage": "Rows per page"
+  }
+}

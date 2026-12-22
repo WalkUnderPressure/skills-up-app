@@ -1,6 +1,12 @@
 import { screen } from '@testing-library/react';
 
-import { getRouteAbout, getRouteAdminPanel, getRouteProfile } from '~/shared/constants/appRoutes';
+import {
+  getRouteAbout,
+  getRouteAdminPanel,
+  getRouteAdminPanelPosts,
+  getRouteAdminPanelUsers,
+  getRouteProfile,
+} from '~/shared/constants/appRoutes';
 import { renderWithProviders } from '~/shared/config/tests/providers/renderWithProviders';
 import { AboutPageDataTestId } from '~/pages/AboutPage/ui/AboutPage';
 import { ProfilePageDataTestId } from '~/pages/ProfilePage/constants';
@@ -9,6 +15,23 @@ import { ForbiddenPageDataTestId } from '~/pages/ForbiddenPage/ui/ForbiddenPage'
 import { NotFoundPageDataTestId } from '~/pages/NotFoundPage/ui/NotFoundPage';
 import { HomePageDataTestId } from '~/pages/HomePage/constants';
 import AppRouter from './AppRouter';
+
+jest.mock('~/pages/AdminPanelPage/model/api/adminDashboardApi', () => ({
+  useAdminPostsQuery: () => ({
+    data: { items: [], totalCount: 0, page: 1, pageSize: 100 },
+    isLoading: false,
+    isFetching: false,
+    error: null,
+    refetch: jest.fn(),
+  }),
+  useAdminUsersQuery: () => ({
+    data: { items: [], totalCount: 0, page: 1, pageSize: 100 },
+    isLoading: false,
+    isFetching: false,
+    error: null,
+    refetch: jest.fn(),
+  }),
+}));
 
 describe('app/providers/AppRouter', () => {
   test('page should be rendered', async () => {
@@ -96,4 +119,43 @@ describe('app/providers/AppRouter', () => {
     const page = await screen.findByTestId(AdminPanelPageDataTestId);
     expect(page).toBeInTheDocument();
   });
+
+  test.each([
+    [getRouteAdminPanelUsers(), 'Users'],
+    [getRouteAdminPanelPosts(), 'Posts'],
+  ])('renders the ADMIN-only table page at %s', async (route, tableName) => {
+    renderWithProviders(<AppRouter />, {
+      router: {
+        initialEntries: [route],
+      },
+      store: {
+        initialState: {
+          user: {
+            isInitialized: true,
+            authData: { id: '1', roles: ['ADMIN'] },
+          },
+        },
+      },
+    });
+
+    expect(await screen.findByRole('region', { name: tableName })).toBeInTheDocument();
+  });
+
+  test.each([getRouteAdminPanelUsers(), getRouteAdminPanelPosts()])(
+    'forbids non-admin access to %s',
+    async (route) => {
+      renderWithProviders(<AppRouter />, {
+        router: {
+          initialEntries: [route],
+        },
+        store: {
+          initialState: {
+            user: { isInitialized: true, authData: { id: '1' } },
+          },
+        },
+      });
+
+      expect(await screen.findByTestId(ForbiddenPageDataTestId)).toBeInTheDocument();
+    },
+  );
 });
