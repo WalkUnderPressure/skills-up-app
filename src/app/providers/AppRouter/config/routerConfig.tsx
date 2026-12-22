@@ -2,6 +2,8 @@ import {
   AppRoutes,
   getRouteAbout,
   getRouteAdminPanel,
+  getRouteAdminPanelPosts,
+  getRouteAdminPanelUsers,
   getRouteBlog,
   getRouteForbidden,
   getRouteHome,
@@ -66,6 +68,18 @@ export const routerConfig: Record<AppRoutes, AppRouteProps> = {
   [AppRoutes.ADMIN_PANEL]: {
     path: getRouteAdminPanel(),
     element: <AdminPanelPage />,
+    authOnly: true,
+    roles: ['ADMIN'],
+  },
+  [AppRoutes.ADMIN_PANEL_USERS]: {
+    path: getRouteAdminPanelUsers(),
+    element: <AdminPanelPage table="users" />,
+    authOnly: true,
+    roles: ['ADMIN'],
+  },
+  [AppRoutes.ADMIN_PANEL_POSTS]: {
+    path: getRouteAdminPanelPosts(),
+    element: <AdminPanelPage table="posts" />,
     authOnly: true,
     roles: ['ADMIN'],
   },

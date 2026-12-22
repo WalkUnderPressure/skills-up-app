@@ -8,6 +8,8 @@ export enum AppRoutes {
   POST_CREATE = 'post_create',
   POST_EDIT = 'post_edit',
   ADMIN_PANEL = 'admin_panel',
+  ADMIN_PANEL_USERS = 'admin_panel_users',
+  ADMIN_PANEL_POSTS = 'admin_panel_posts',
 
   // when page is forbidden
   FORBIDDEN = 'forbidden',
@@ -25,6 +27,8 @@ export const getRoutePost = (id: string) => `/posts/${id}`;
 export const getRoutePostCreate = () => '/posts/create';
 export const getRoutePostEdit = (id: string) => `/posts/${id}/edit`;
 export const getRouteAdminPanel = () => '/admin-panel';
+export const getRouteAdminPanelUsers = () => '/admin-panel/users';
+export const getRouteAdminPanelPosts = () => '/admin-panel/posts';
 // when page is forbidden
 export const getRouteForbidden = () => '/forbidden';
 // when no one route is suitable
@@ -40,5 +44,7 @@ export const AppRouteByPathPattern: Record<string, AppRoutes> = {
   [getRoutePostCreate()]: AppRoutes.POST_CREATE,
   [getRoutePostEdit(':id')]: AppRoutes.POST_EDIT,
   [getRouteAdminPanel()]: AppRoutes.ADMIN_PANEL,
+  [getRouteAdminPanelUsers()]: AppRoutes.ADMIN_PANEL_USERS,
+  [getRouteAdminPanelPosts()]: AppRoutes.ADMIN_PANEL_POSTS,
   [getRouteForbidden()]: AppRoutes.FORBIDDEN,
 };
