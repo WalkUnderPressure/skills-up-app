@@ -27,6 +27,7 @@
     "admin-panel": "Admin panel"
   },
   "create_post": "Create post",
+  "no_views_yet": "No views yet",
   "loading": "Loading",
   "form": {
     "send": "Send",

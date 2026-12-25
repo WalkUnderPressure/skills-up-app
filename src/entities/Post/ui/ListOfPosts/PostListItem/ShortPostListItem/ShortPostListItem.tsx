@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import useDateTransformer from '~/shared/lib/hooks/useDateTransformer';
 import { getRoutePost } from '~/shared/constants/appRoutes';
@@ -17,12 +18,14 @@ import EyeIcon from '~/shared/assets/icons/eye.svg';
 import cls from './ShortPostListItem.module.scss';
 import { BlogPageDataTestIds } from '~/pages/BlogPage/constants';
 import { useToggleFeatures } from '~/entities/User';
+import { formatPostViews } from '../../../../lib/formatPostViews';
 
 type PostShortListItemProps = CommonPostListItemProps;
 
 const ShortPostListItem = memo((props: PostShortListItemProps) => {
   const { className, post, isLoading = false, target, onItemLinkClick } = props;
 
+  const { t } = useTranslation('pages.blog');
   const createdAt = useDateTransformer(post?.createdAt);
 
   const cardTextCls = useToggleFeatures({
@@ -75,7 +78,7 @@ const ShortPostListItem = memo((props: PostShortListItemProps) => {
 
           <HStack justify="center" align="center" gap="8">
             <EyeIcon width={24} height={24} fill="currentColor" />
-            <Text text={String(post.views)} />
+            <Text text={formatPostViews(post.views, t('no_views_yet', { ns: 'common' }))} />
           </HStack>
         </HStack>
 

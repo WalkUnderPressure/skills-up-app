@@ -29,6 +29,7 @@ import cls from './FullPostListItem.module.scss';
 import EyeIcon from '~/shared/assets/icons/eye.svg';
 import { BlogPageDataTestIds } from '~/pages/BlogPage/constants';
 import { ToggleFeatures, useToggleFeatures } from '~/entities/User';
+import { formatPostViews } from '../../../../lib/formatPostViews';
 
 type PostFullListItemProps = CommonPostListItemProps;
 
@@ -135,8 +136,7 @@ const FullPostListItem = memo((props: PostFullListItemProps) => {
 
           <HStack align="center" gap="8">
             <EyeIcon width={24} height={24} fill="currentColor" />
-
-            <Text text={String(post.views)} />
+            <Text text={formatPostViews(post.views, t('no_views_yet', { ns: 'common' }))} />
           </HStack>
         </HStack>
       </Card>

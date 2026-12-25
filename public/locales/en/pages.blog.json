@@ -15,7 +15,9 @@
     "all": "All",
     "it": "IT",
     "science": "Science",
-    "economics": "Economics"
+    "economics": "Economics",
+    "art": "Art",
+    "travel": "Travel"
   },
   "post": {
     "unrated": "Please rate this post!",

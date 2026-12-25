@@ -49,6 +49,18 @@ const blogPageSlice = buildAppSlice({
   name: 'blogPageSlice',
   initialState: blogPostsAdapter.getInitialState(initialState),
   reducers: {
+    updatePostMeta: (
+      state,
+      action: PayloadAction<{ id: string; title: string; tags: Array<PostTagsKey> }>,
+    ) => {
+      blogPostsAdapter.updateOne(state, {
+        id: action.payload.id,
+        changes: {
+          title: action.payload.title,
+          tags: action.payload.tags,
+        },
+      });
+    },
     setViewType: (state, action: PayloadAction<PostViewKey>) => {
       const nextView = action.payload;
       state.viewType = nextView;
