@@ -24,6 +24,7 @@ import CalendarIcon from '~/shared/assets/icons/calendar.svg';
 import EyeIcon from '~/shared/assets/icons/eye.svg';
 import { AppImage } from '~/shared/ui/redesigned/AppImage';
 import { ToggleFeatures, useToggleFeatures } from '~/entities/User';
+import { formatPostViews } from '../../../lib/formatPostViews';
 
 const reducers: ReducersMap = {
   postDetails: postDetailsReducer,
@@ -88,7 +89,12 @@ const PostDetails = memo((props: PostDetailsProps) => {
                   <HStack fullW align="center" gap="24">
                     <HStack justify="start" align="center" gap="8" className={infoIconCls}>
                       <EyeIcon width={24} height={24} fill="currentColor" />
-                      <Text text={String(postDetails?.views)} />
+                      <Text
+                        text={formatPostViews(
+                          postDetails?.views,
+                          t('no_views_yet', { ns: 'common' }),
+                        )}
+                      />
                     </HStack>
 
                     <HStack justify="start" align="center" gap="8" className={infoIconCls}>

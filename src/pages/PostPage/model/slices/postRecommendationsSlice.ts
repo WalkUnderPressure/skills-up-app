@@ -1,7 +1,7 @@
-import { createEntityAdapter } from '@reduxjs/toolkit';
+import { createEntityAdapter, PayloadAction } from '@reduxjs/toolkit';
 
 import { StoreStateSchema } from '~/app/providers/StoreProvider';
-import { Post } from '~/entities/Post';
+import { Post, PostTagsKey } from '~/entities/Post';
 import { fetchPostRecommendations } from '../services/fetchPostRecommendations';
 import PostRecommendationsSchema from '../types/PostRecommendationsSchema';
 import { buildAppSlice } from '~/shared/lib/store';
@@ -26,7 +26,20 @@ export const getPostRecommendations = recommendationsAdapter.getSelectors<StoreS
 const postRecommendationsSlice = buildAppSlice({
   name: 'postRecommendationsSlice',
   initialState: recommendationsAdapter.getInitialState(initialState),
-  reducers: {},
+  reducers: {
+    updatePostMeta: (
+      state,
+      action: PayloadAction<{ id: string; title: string; tags: Array<PostTagsKey> }>,
+    ) => {
+      recommendationsAdapter.updateOne(state, {
+        id: action.payload.id,
+        changes: {
+          title: action.payload.title,
+          tags: action.payload.tags,
+        },
+      });
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchPostRecommendations.pending, (state) => {

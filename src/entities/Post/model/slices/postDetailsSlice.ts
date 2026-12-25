@@ -2,7 +2,7 @@ import { PayloadAction } from '@reduxjs/toolkit';
 
 import { PostDetailsSchema } from '../types/PostDetailsSchema';
 import { fetchPostById } from '../services/fetchPostById';
-import { Post } from '../types/Post';
+import { Post, PostTagsKey } from '../types/Post';
 import { buildAppSlice } from '~/shared/lib/store';
 
 const initialState: PostDetailsSchema = {
@@ -14,7 +14,17 @@ const initialState: PostDetailsSchema = {
 export const postDetailsSlice = buildAppSlice({
   name: 'postDetails',
   initialState,
-  reducers: {},
+  reducers: {
+    updatePostMeta: (
+      state,
+      action: PayloadAction<{ id: string; title: string; tags: Array<PostTagsKey> }>,
+    ) => {
+      if (state.data?.id === action.payload.id) {
+        state.data.title = action.payload.title;
+        state.data.tags = action.payload.tags;
+      }
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchPostById.pending, (state) => {

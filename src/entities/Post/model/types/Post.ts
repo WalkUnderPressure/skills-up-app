@@ -62,7 +62,7 @@ interface Post {
   title: string;
   subtitle: string;
   img: string;
-  views: number;
+  views?: number;
   createdAt: number;
   tags: Array<PostTagsKey>;
   blocks: Array<PostBlock>;
