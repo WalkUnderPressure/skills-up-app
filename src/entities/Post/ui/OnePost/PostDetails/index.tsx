@@ -67,7 +67,13 @@ const PostDetails = memo((props: PostDetailsProps) => {
 
   return (
     <DynamicReducerProvider reducers={reducers}>
-      <VStack justify="center" align="center" fullW className={className}>
+      <VStack
+        justify="center"
+        align="center"
+        fullW
+        className={className}
+        style={{ paddingTop: '24px' }}
+      >
         {!postError ? (
           <>
             {isPostLoading && <PostDetailsSkeleton />}

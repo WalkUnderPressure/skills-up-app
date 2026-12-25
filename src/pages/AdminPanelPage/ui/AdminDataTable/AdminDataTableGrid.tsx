@@ -114,7 +114,7 @@ const AdminDataTableGrid = <TData extends RowData>(props: AdminDataTableGridProp
                     <td
                       key={cell.id}
                       style={{
-                        textAlign: meta?.alignment,
+                        textAlign: meta?.alignment ?? 'center',
                         width: meta?.width,
                       }}
                     >

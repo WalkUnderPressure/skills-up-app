@@ -17,6 +17,7 @@ export const useAdminUserColumns = (): ColumnDef<AdminUserRow, unknown>[] => {
           admin: {
             headerLabel: t('columns.id', { defaultValue: 'ID' }),
             width: 180,
+            alignment: 'left',
           } satisfies AdminTableColumnMeta,
         },
       },
